@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Enrichment — Project Status & Task Attribution Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root {
+    --bg: #0a0a0f; --surface: #12121a; --card: #1a1a26; --border: #2a2a3a;
+    --text: #e4e4ef; --dim: #8888a0; --muted: #555570;
+    --accent: #6c5ce7; --green: #00b894; --yellow: #fdcb6e; --red: #ff6b6b; --blue: #74b9ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 14px; }
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 30px; }
+  h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 700; margin: 48px 0 16px; color: var(--text); }
+  h2 .tag { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 6px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 28px 0 10px; color: var(--blue); }
+  p { margin-bottom: 14px; color: var(--dim); }
+  strong { color: var(--text); }
+  .meta { font-size: 13px; color: var(--muted); margin-bottom: 40px; font-family: 'JetBrains Mono', monospace; }
+  .highlight { padding: 16px 20px; border-radius: 8px; margin: 20px 0; }
+  .highlight.red { background: rgba(255,107,107,0.08); border-left: 3px solid var(--red); }
+  .highlight.green { background: rgba(0,184,148,0.08); border-left: 3px solid var(--green); }
+  .highlight.yellow { background: rgba(253,203,110,0.08); border-left: 3px solid var(--yellow); }
+  .highlight.blue { background: rgba(116,185,255,0.08); border-left: 3px solid var(--blue); }
+  .highlight p { margin: 0; }
+  .highlight strong { color: var(--text); }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  th { background: var(--surface); text-align: left; padding: 10px 14px; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--dim); }
+  td strong { color: var(--text); }
+  tr:hover td { background: rgba(255,255,255,0.015); }
+  .badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge.done { background: rgba(0,184,148,0.15); color: var(--green); }
+  .badge.pending { background: rgba(253,203,110,0.15); color: var(--yellow); }
+  .badge.not-started { background: rgba(136,136,160,0.15); color: var(--dim); }
+  .badge.critical { background: rgba(255,107,107,0.15); color: var(--red); }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .stat-value { font-size: 24px; font-weight: 700; }
+  .stat-value.green { color: var(--green); }
+  .stat-value.red { color: var(--red); }
+  .stat-value.blue { color: var(--blue); }
+  .owner-m { color: var(--accent); }
+  .owner-d { color: var(--blue); }
+  .section-divider { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+  .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+  @media print { body { background: #fff; color: #111; } td, p { color: #333; } .stat { border-color: #ddd; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Flash Enrichment &#8212; Project Status Report</h1>
+<div class="meta">Date: May 4, 2026 &middot; Internal Report &middot; Confidential</div>
+
+<h2><span class="tag">Section 1</span>Current Status Overview</h2>
+
+<div class="stat-grid">
+  <div class="stat"><div class="stat-label">Sprints done</div><div class="stat-value green">5 / 8</div></div>
+  <div class="stat"><div class="stat-label">Test cases</div><div class="stat-value green">182</div></div>
+  <div class="stat"><div class="stat-label">Tests passing</div><div class="stat-value green">100%</div></div>
+  <div class="stat"><div class="stat-label">Real-world tested</div><div class="stat-value red">0%</div></div>
+</div>
+
+<div class="highlight red">
+  <p><strong>CRITICAL &#8212; No real-world testing has been done.</strong> All 182 tests are automated unit/integration tests using mocked data. No test has been run against real websites, real DDG searches, real SMTP servers, real LLM calls via OpenRouter, or real CSV uploads with actual company data. The product compiles and all test cases pass, but we have zero confidence in production behavior until real-world testing is performed.</p>
+</div>
+
+<div class="highlight yellow">
+  <p><strong>Real-world testing required before any demo:</strong></p>
+  <p style="margin-top: 8px;">1. Upload a real CSV with 10-20 known companies and verify the full enrichment pipeline<br>
+  2. Test DuckDuckGo search with real queries &#8212; verify rate limiting works under load<br>
+  3. Test SMTP email verification against real mail servers (Google Workspace, Microsoft 365)<br>
+  4. Test web crawler against 20+ real websites (static + JS-rendered SPAs)<br>
+  5. Test OpenRouter LLM calls with real API key &#8212; verify agent tool-calling loop works<br>
+  6. Test tech stack detection against known websites (verify Cloudflare, HubSpot, GA4 signatures)<br>
+  7. Test frontend end-to-end: upload &#8594; chat &#8594; enrich &#8594; see results in table<br>
+  8. Test error handling: invalid CSV, network timeouts, LLM failures, SMTP blocks</p>
+</div>
+
+<h2><span class="tag">Section 2</span>What's Built (Completed Work)</h2>
+
+<h3>Sprint 1 &#8212; Foundation &amp; Infrastructure</h3>
+<table>
+  <tr><th>Task</th><th>What Was Built</th><th>Tests</th><th>Status</th></tr>
+  <tr><td><strong>S1T1: Project Skeleton</strong></td><td>Repository structure, FastAPI app, Pydantic Settings config, Docker Compose (PostgreSQL 16 + Redis 7), structlog JSON logging, health endpoints</td><td>4</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S1T2: Database Models</strong></td><td>8 SQLAlchemy 2.0 models (users, companies, people, search_cache, enrichment_logs, agent_instructions, tech_signatures, credit_transactions), TimestampMixin, Alembic migrations</td><td>11</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S1T3: Schemas + DB Session</strong></td><td>Pydantic schemas (AgentTask, AgentResult, MCPToolCall/Response, ConfidenceScore, EnrichmentRequest/Progress), async DB session factory, .gitignore fix</td><td>31</td><td><span class="badge done">Done</span></td></tr>
+</table>
+
+<h3>Sprint 2 &#8212; MCP Tool Layer (Part 1)</h3>
+<table>
+  <tr><th>Task</th><th>What Was Built</th><th>Tests</th><th>Status</th></tr>
+  <tr><td><strong>S2T1: MCP Base + Registry + DB Cache</strong></td><td>BaseMCPServer ABC (execute/_execute pattern), MCPServerRegistry, DBCacheMCPServer (6 actions, freshness logic)</td><td>21</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S2T2: Web Crawler</strong></td><td>Light mode (httpx) + Heavy mode (Playwright) + Auto-detect, HTML content extraction, UA rotation</td><td>18</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S2T3: DDG Search</strong></td><td>DuckDuckGo search with cache-first logic, SearchProvider abstraction, sliding-window rate limiter</td><td>11</td><td><span class="badge done">Done</span></td></tr>
+</table>
+
+<h3>Sprint 3 &#8212; MCP Tool Layer (Part 2)</h3>
+<table>
+  <tr><th>Task</th><th>What Was Built</th><th>Tests</th><th>Status</th></tr>
+  <tr><td><strong>S3T1: DNS/MX Lookup</strong></td><td>Parallel DNS queries, provider inference (email/hosting/DNS), Cloudflare A+NS cross-check</td><td>14</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S3T2: Tech Stack Signatures</strong></td><td>78-technology JSON signature database (13 categories), pattern matching engine</td><td>12</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S3T3: Email Verifier</strong></td><td>Email pattern generation, SMTP verification (raw asyncio), catch-all detection, confidence scoring</td><td>13</td><td><span class="badge done">Done</span></td></tr>
+</table>
+
+<h3>Sprint 4 &#8212; AI Agent Core</h3>
+<table>
+  <tr><th>Task</th><th>What Was Built</th><th>Tests</th><th>Status</th></tr>
+  <tr><td><strong>S4T1: OpenRouter + BaseAgent</strong></td><td>OpenRouter LLM client, tool-calling loop, rate-limit retry, token tracking</td><td>14</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S4T2: People Finder + Email Agent</strong></td><td>PeopleFinderAgent (search + crawl flow), EmailAgent (SMTP verification wrapper, hallucination defence)</td><td>9</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S4T3: Manager + EnrichmentService</strong></td><td>ManagerAgent (NLP &#8594; JSON plan), EnrichmentService (orchestration, dependency injection)</td><td>8</td><td><span class="badge done">Done</span></td></tr>
+</table>
+
+<h3>Sprint 5 &#8212; Frontend + API (MVP)</h3>
+<table>
+  <tr><th>Task</th><th>What Was Built</th><th>Tests</th><th>Status</th></tr>
+  <tr><td><strong>S5T1: API Endpoints</strong></td><td>REST routes (upload, enrichment, chat, health), UploadService (CSV/XLSX), column auto-detection</td><td>16</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S5T2: Frontend Shell</strong></td><td>Next.js 15 + TanStack Table + Zustand + Tailwind dark theme, TopNav, FileUpload, DataTable, ConfidenceDot</td><td>Build &#10003;</td><td><span class="badge done">Done</span></td></tr>
+  <tr><td><strong>S5T3: Chat Panel</strong></td><td>ChatPanel (always visible), ChatMessage, ThinkingIndicator, shared enrichment handler, E2E flow</td><td>Build &#10003;</td><td><span class="badge done">Done</span></td></tr>
+</table>
+
+<h2><span class="tag">Section 3</span>What's Remaining</h2>
+
+<table>
+  <tr><th>Sprint</th><th>Tasks</th><th>Status</th></tr>
+  <tr><td><strong>Sprint 6: Advanced Enrichment</strong></td><td>Tech Stack Analyzer Agent, Company Intelligence Agent, Product Fit Analyzer Agent, Centralized Confidence Scoring Engine</td><td><span class="badge not-started">Not started</span></td></tr>
+  <tr><td><strong>Sprint 7: Quality &amp; Self-Improvement</strong></td><td>Verifier Agent, Versioned Agent Instruction System, Upgrader Agent, A/B Testing Framework</td><td><span class="badge not-started">Not started</span></td></tr>
+  <tr><td><strong>Sprint 8: Production Ready</strong></td><td>Auth (JWT), Billing (Stripe/Razorpay), Celery task queue, CI/CD, VPS deployment, Monitoring, Security</td><td><span class="badge not-started">Not started</span></td></tr>
+  <tr><td><strong>Sprint 9: Launch</strong></td><td>Beta launch, Pain Signal Engine, Job Scraper, Premium APIs, Email sending</td><td><span class="badge not-started">Not started</span></td></tr>
+  <tr><td><strong>Real-World Testing</strong></td><td>E2E testing with real data, real APIs, real LLM, real SMTP. Bug fixes. Performance profiling.</td><td><span class="badge critical">Critical &#8212; not done</span></td></tr>
+</table>
+
+<div class="highlight blue">
+  <p><strong>Estimated remaining effort:</strong> Sprints 6-9 represent approximately 40-50% of the total project scope. Real-world testing could add 2-4 weeks. The MVP is functionally complete but untested against real conditions.</p>
+</div>
+
+<h2><span class="tag">Section 4</span>Testing Status &#8212; Detailed Breakdown</h2>
+
+<div class="highlight red">
+  <p><strong>All 182 tests are mock-based. Zero real-world validation.</strong></p>
+  <p style="margin-top: 8px;">Every external dependency is mocked: DuckDuckGo returns canned results, SMTP uses scripted fake servers, DNS returns pre-built records, LLM calls return scripted responses, web crawls return static HTML. Code logic is verified but real-world integration is completely untested.</p>
+</div>
+
+<table>
+  <tr><th>Test Category</th><th>Count</th><th>Mock-Based?</th><th>Real-World Tested?</th></tr>
+  <tr><td>API Health &amp; Routing</td><td>4</td><td>Yes (TestClient)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Database Models</td><td>11</td><td>Yes (metadata)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Pydantic Schemas</td><td>20</td><td>Yes (validation)</td><td>N/A</td></tr>
+  <tr><td>Database Session</td><td>8</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>MCP Base + Registry</td><td>12</td><td>Yes (dummy)</td><td>N/A</td></tr>
+  <tr><td>DB Cache Server</td><td>9</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Web Crawler</td><td>18</td><td>Yes (respx)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>DDG Search</td><td>11</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>DNS/MX Lookup</td><td>14</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Tech Signatures</td><td>12</td><td>Yes (canned)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Email Verifier</td><td>13</td><td>Yes (fake SMTP)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>LLM Client</td><td>7</td><td>Yes (respx)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Base Agent</td><td>7</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>People Finder Agent</td><td>5</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Email Agent</td><td>4</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Manager Agent</td><td>4</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Enrichment Service</td><td>4</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Upload Service</td><td>5</td><td>Yes (in-memory)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>API Endpoints</td><td>11</td><td>Yes (mocked)</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td>Frontend</td><td>&#8212;</td><td>TS compile only</td><td><span class="badge critical">No</span></td></tr>
+  <tr><td><strong>TOTAL</strong></td><td><strong>182</strong></td><td><strong>All mocked</strong></td><td><strong style="color: var(--red);">None real-world</strong></td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2><span class="tag">Section 5</span>Task Attribution &#8212; Work Distribution</h2>
+
+<p>This section documents who worked on what. Each person should be able to explain and walk through their attributed tasks in detail.</p>
+
+<div class="highlight blue">
+  <p><strong>Team:</strong><br>
+  <span class="owner-m">Manthan (M)</span> &#8212; DevOps Engineer, project lead, architecture design<br>
+  <span class="owner-d">Shahed (S)</span> &#8212; Software Developer, implementation contributor</p>
+</div>
+
+<h3>Sprint 1 &#8212; Foundation</h3>
+<table>
+  <tr><th>Task</th><th>Owner</th><th>Details to Report</th></tr>
+  <tr><td><strong>S1T1: Project Skeleton</strong></td><td><span class="badge" style="background:rgba(116,185,255,0.15);color:var(--blue);">Shahed (S)</span></td><td>Repo init, FastAPI app, Pydantic Settings config.py, Docker Compose (PG16 + Redis 7), structlog logging, health endpoints. <strong>4 tests.</strong></td></tr>
+  <tr><td><strong>S1T2: Database Models</strong></td><td><span class="badge" style="background:rgba(116,185,255,0.15);color:var(--blue);">Shahed (S)</span></td><td>8 SQLAlchemy 2.0 models, TimestampMixin, CHECK constraints, Alembic init + first migration. <strong>11 tests.</strong></td></tr>
+  <tr><td><strong>S1T3: Schemas + DB Session</strong></td><td><span class="badge" style="background:rgba(108,92,231,0.15);color:var(--accent);">Manthan (M)</span></td><td>Pydantic schemas (AgentTask, AgentResult, MCPToolCall/Response, ConfidenceScore, PaginatedResponse[T]), async DB session, dispose_engine. <strong>31 tests.</strong></td></tr>
+</table>
+
+<h3>Sprint 2 &#8212; MCP Tools Part 1</h3>
+<table>
+  <tr><th>Task</th><th>Owner</th><th>Details to Report</th></tr>
+  <tr><td><strong>S2T1: MCP Base + Registry + DB Cache</strong></td><td><span class="badge" style="background:rgba(108,92,231,0.15);color:var(--accent);">Manthan (M)</span></td><td>BaseMCPServer ABC, MCPServerRegistry, DBCacheMCPServer (6 actions, freshness logic). <strong>21 tests.</strong></td></tr>
+  <tr><td><strong>S2T2: Web Crawler</strong></td><td><span class="badge" style="background:rgba(116,185,255,0.15);color:var(--blue);">Shahed (S)</span></td><td>WebCrawlerMCPServer &#8212; light (httpx), heavy (Playwright), auto-detect (5 heuristics), regex HTML extraction, UA rotation. <strong>18 tests.</strong></td></tr>
+  <tr><td><strong>S2T3: DDG Search</strong></td><td><span class="badge" style="background:rgba(108,92,231,0.15);color:var(--accent);">Manthan (M)</span></td><td>DDGSearchMCPServer &#8212; cache-first, SearchProvider ABC, sliding-window rate limiter, SHA256 hashing. <strong>11 tests.</strong></td></tr>
+</table>
+
+<h3>Sprint 3 &#8212; MCP Tools Part 2</h3>
+<table>
+  <tr><th>Task</th><th>Owner</th><th>Details to Report</th></tr>
+  <tr><td><strong>S3T1: DNS/MX Lookup</strong></td><td><span class="badge" style="background:rgba(116,185,255,0.15);color:var(--blue);">Shahed (S)</span></td><td>DNSMXLookupMCPServer &#8212; parallel asyncio.gather, 5 record types, provider inference, Cloudflare cross-check. <strong>14 tests.</strong></td></tr>
+  <tr><td><strong>S3T2: Tech Stack Signatures</strong></td><td><span class="badge" style="background:rgba(116,185,255,0.15);color:var(--blue);">Shahed (S)</span></td><td>TechSignaturesMCPServer &#8212; 78-tech JSON database, load-time validation, pattern matching across 7 types. <strong>12 tests.</strong></td></tr>
+  <tr><td><strong>S3T3: Email Verifier</strong></td><td><span class="badge" style="background:rgba(108,92,231,0.15);color:var(--accent);">Manthan (M)</span></td><td>EmailVerifierMCPServer &#8212; name parsing, 8-pattern email generation, raw asyncio SMTP, catch-all detection. <strong>13 tests.</strong></td></tr>
+</table>
+
+<h3>Sprint 4 &#8212; AI Agent Core</h3>
+<table>
+  <tr><th>Task</th><th>Owner</th><th>Details to Report</th></tr>
+  <tr><td><strong>S4T1: OpenRouter + BaseAgent</strong></td><td><span class="badge" style="background:rgba(108,92,231,0.15);color:var(--accent);">Manthan (M)</span></td><td>OpenRouterClient, LLM schemas, BaseAgent ABC (tool-calling loop, rate-limit retry, token tracking). <strong>14 tests.</strong></td></tr>
+  <tr><td><strong>S4T2: People Finder + Email Agent</strong></td><td><span class="badge" style="background:rgba(116,185,255,0.15);color:var(--blue);">Shahed (S)</span></td><td>PeopleFinderAgent (cache &#8594; DDG &#8594; crawl &#8594; LinkedIn), EmailAgent (verify_emails wrapper, hallucination defence). <strong>9 tests.</strong></td></tr>
+  <tr><td><strong>S4T3: Manager + EnrichmentService</strong></td><td><span class="badge" style="background:rgba(108,92,231,0.15);color:var(--accent);">Manthan (M)</span></td><td>ManagerAgent (NLP &#8594; JSON plan), EnrichmentService (dependency injection, status aggregation). <strong>8 tests.</strong></td></tr>
+</table>
+
+<h3>Sprint 5 &#8212; Frontend + API</h3>
+<table>
+  <tr><th>Task</th><th>Owner</th><th>Details to Report</th></tr>
+  <tr><td><strong>S5T1: API Endpoints</strong></td><td><span class="badge" style="background:rgba(108,92,231,0.15);color:var(--accent);">Manthan (M)</span></td><td>REST routes (upload, enrichment, chat, health), UploadService (CSV/XLSX, column auto-detection). <strong>16 tests.</strong></td></tr>
+  <tr><td><strong>S5T2: Frontend Shell</strong></td><td><span class="badge" style="background:rgba(116,185,255,0.15);color:var(--blue);">Shahed (S)</span></td><td>Next.js 15 + TanStack Table + Zustand + Tailwind dark design system. All UI components. <strong>Build verified.</strong></td></tr>
+  <tr><td><strong>S5T3: Chat Panel + Integration</strong></td><td><span class="badge" style="background:rgba(108,92,231,0.15);color:var(--accent);">Manthan (M)</span></td><td>ChatPanel, ChatMessage, ThinkingIndicator, handleEnrichmentRequest, E2E flow wiring. <strong>Build verified.</strong></td></tr>
+</table>
+
+<h3>Attribution Summary</h3>
+<table>
+  <tr><th>Team Member</th><th>Tasks</th><th>Count</th><th>Share</th></tr>
+  <tr><td><strong class="owner-m">Manthan (M)</strong></td><td>S1T3, S2T1, S2T3, S3T3, S4T1, S4T3, S5T1, S5T3</td><td>8</td><td><strong>~53%</strong></td></tr>
+  <tr><td><strong class="owner-d">Shahed (S)</strong></td><td>S1T1, S1T2, S2T2, S3T1, S3T2, S4T2, S5T2</td><td>7</td><td><strong>~47%</strong></td></tr>
+</table>
+
+<div class="highlight yellow">
+  <p><strong>Note for Shahed (S):</strong> You should be able to explain and walk through each task attributed to you &#8212; file paths, function signatures, design decisions, test cases, and how your components integrate with the system. Section 6 below lists the exact files for each of your tasks.</p>
+</div>
+
+<hr class="section-divider">
+
+<h2><span class="tag">Section 6</span>Shahed (S) &#8212; Files to Know</h2>
+
+<table>
+  <tr><th>Task</th><th>Source Files</th><th>Test Files</th></tr>
+  <tr><td>S1T1</td><td>backend/src/main.py, backend/src/config.py, docker-compose.yml, .env.example, pyproject.toml</td><td>tests/test_api/test_health.py (4 tests)</td></tr>
+  <tr><td>S1T2</td><td>backend/src/models/*.py (8 models + base.py), models/__init__.py, alembic/env.py</td><td>tests/test_models/test_models.py (11 tests)</td></tr>
+  <tr><td>S2T2</td><td>backend/src/mcp_servers/web_crawler.py</td><td>tests/test_mcp_servers/test_web_crawler.py (18 tests)</td></tr>
+  <tr><td>S3T1</td><td>backend/src/mcp_servers/dns_mx_lookup.py</td><td>tests/test_mcp_servers/test_dns_mx.py (14 tests)</td></tr>
+  <tr><td>S3T2</td><td>backend/src/mcp_servers/tech_signatures.py, backend/src/data/tech_signatures.json</td><td>tests/test_mcp_servers/test_tech_signatures.py (12 tests)</td></tr>
+  <tr><td>S4T2</td><td>backend/src/agents/people_finder.py, backend/src/agents/email_agent.py</td><td>tests/test_agents/test_people_finder.py (5), test_email_agent.py (4)</td></tr>
+  <tr><td>S5T2</td><td>frontend/src/components/*.tsx (DataTable, TopNav, FileUpload, ConfidenceDot, EnrichButton, StatusBar), tailwind.config.ts, stores/tableStore.ts</td><td>Build verification (npm run build)</td></tr>
+</table>
+
+<div class="footer">
+  Flash Enrichment &#8212; Internal Status Report &#8212; May 4, 2026 &#8212; v1.0
+</div>
+
+</div>
+</body>
+</html>

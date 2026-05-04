@@ -1,0 +1,56 @@
+# ──────────────────────────────────────────────────────────────────────────
+# Flash Enrichment — local development services
+#
+# Brings up PostgreSQL 16 and Redis 7 for backend dev. Both use named
+# volumes so data survives `docker compose down`. Use `down -v` to wipe.
+#
+# Usage:
+#   docker compose up -d        # start
+#   docker compose ps           # check
+#   docker compose logs -f      # tail logs
+#   docker compose down         # stop, keep data
+#   docker compose down -v      # stop, wipe data
+# ──────────────────────────────────────────────────────────────────────────
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: flash-enrichment-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: flash_enrichment
+      POSTGRES_USER: flash
+      POSTGRES_PASSWORD: flash_dev
+    # Host port 5434 → container port 5432. The non-default host
+    # port avoids collisions with any host-installed PostgreSQL.
+    # Adjust if 5434 is also taken on your machine.
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flash -d flash_enrichment"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: flash-enrichment-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    # Host port 6381 → container port 6379, for the same reason as
+    # postgres above (avoid colliding with a host-installed Redis).
+    ports:
+      - "6381:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
+  redis-data:

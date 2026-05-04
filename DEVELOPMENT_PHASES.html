@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Enrichment — Development Phases & Task Breakdown</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: #2a2a3a;
+    --text: #e4e4ef;
+    --text-dim: #8888a0;
+    --accent: #6c5ce7;
+    --accent2: #00cec9;
+    --accent3: #fd79a8;
+    --accent4: #fdcb6e;
+    --green: #00b894;
+    --red: #ff6b6b;
+    --orange: #f39c12;
+    --blue: #74b9ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+  .cover {
+    min-height: 60vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse at 50% 0%, rgba(108,92,231,0.08) 0%, transparent 60%);
+    padding: 80px 20px;
+  }
+  .cover-badge { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; font-weight: 600; }
+  .cover h1 { font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; background: linear-gradient(135deg, var(--text), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .cover-sub { font-size: 17px; color: var(--text-dim); max-width: 650px; margin-bottom: 40px; }
+  .cover-meta { font-size: 13px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
+
+  section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+  h2 .num { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 14px; display: block; margin-bottom: 6px; letter-spacing: 2px; }
+  h3 { font-size: 18px; font-weight: 700; margin: 36px 0 14px; color: var(--accent2); }
+  h4 { font-size: 15px; font-weight: 700; margin: 24px 0 8px; color: var(--accent4); }
+  .section-desc { color: var(--text-dim); font-size: 15px; margin-bottom: 32px; max-width: 700px; }
+  p { margin-bottom: 14px; }
+  strong { color: var(--text); font-weight: 600; }
+
+  .highlight { background: rgba(108,92,231,0.08); border-left: 3px solid var(--accent); padding: 18px 22px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+  .highlight.green { background: rgba(0,184,148,0.08); border-left-color: var(--green); }
+  .highlight.orange { background: rgba(243,156,18,0.08); border-left-color: var(--orange); }
+  .highlight.red { background: rgba(255,107,107,0.08); border-left-color: var(--red); }
+
+  /* Phase header */
+  .phase-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 30px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .phase-badge {
+    width: 56px; height: 56px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: #fff; flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .phase-info h3 { margin: 0 0 4px; font-size: 19px; color: var(--text); }
+  .phase-info p { margin: 0; font-size: 13px; color: var(--text-dim); }
+  .phase-info .timeline { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-top: 4px; }
+
+  /* Stage */
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .stage-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stage-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(108,92,231,0.15);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* Task */
+  .task {
+    margin: 10px 0 10px 20px;
+    padding: 12px 16px;
+    border-left: 2px solid var(--border);
+    position: relative;
+  }
+  .task::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 16px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .task-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .task-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  /* Mini-task */
+  .mini-tasks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mini-tasks li {
+    font-size: 12px;
+    color: var(--text-dim);
+    padding: 3px 0 3px 20px;
+    position: relative;
+  }
+  .mini-tasks li::before {
+    content: '→';
+    position: absolute;
+    left: 4px;
+    color: var(--accent2);
+    font-size: 11px;
+  }
+
+  /* Overview diagram */
+  .diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 28px 0;
+    overflow-x: auto;
+  }
+  .diagram-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+  th { background: var(--surface2); text-align: left; padding: 10px 14px; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+
+  @media print { body { background: #fff; color: #111; } .cover { min-height: auto; } }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-badge">Development Roadmap</div>
+  <h1>Flash Enrichment</h1>
+  <p class="cover-sub">Complete development breakdown — 8 Phases, 28 Stages, 90+ Tasks, 300+ Mini-Tasks. From empty repo to production SaaS.</p>
+  <p class="cover-meta">v1.0 &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Companion to Architecture Document v1.0</p>
+</div>
+
+<div class="container">
+
+<!-- ==================== PROJECT DESCRIPTION ==================== -->
+<section>
+  <h2><span class="num">00</span>Project Description</h2>
+  <p class="section-desc">The complete product vision in one page.</p>
+
+  <p><strong>Flash Enrichment</strong> is a B2B data enrichment SaaS platform. Businesses upload their leads (CSV/Excel), interact with an AI chat panel in natural language, and receive enriched data — contact details, company intelligence, tech stack analysis, and personalized product-fit outreach angles.</p>
+
+  <p>The platform is powered by a <strong>multi-agent AI system</strong> (8 specialized agents + code-based Task Manager) that uses the public internet as its data source. Every tool — crawlers, search, DNS, verification, tech signatures — is exposed as an <strong>MCP (Model Context Protocol) server</strong>, making every component independently replaceable and testable.</p>
+
+  <p>AI models are accessed via <strong>OpenRouter</strong> (pay-per-token, no GPU hosting). Different agents use different model sizes: large models (70B+) for complex reasoning tasks like product-fit analysis, medium models (14-34B) for structured data extraction, and small models or pure code for deterministic tasks like email pattern generation and tech stack signature matching.</p>
+
+  <p>Every data point carries a <strong>0-100 confidence score</strong> based on source quality (rule-based, not AI-generated). A <strong>Verifier agent</strong> (using a different model family) spot-checks outputs for hallucination. An <strong>Upgrader agent</strong> reviews enrichment logs weekly and proposes system improvements that humans approve before deployment.</p>
+
+  <p>All enrichment results are <strong>cached in a shared database</strong>. Every user's enrichment contributes to a growing proprietary dataset that reduces costs and increases speed over time — the competitive moat.</p>
+
+  <p>The architecture is <strong>modular monolithic</strong> — a single deployable application with strictly separated modules communicating through MCP interfaces. Any module can be extracted into a standalone microservice later if scaling demands it, with zero code changes to the agents.</p>
+
+  <div class="highlight">
+    <strong>Target:</strong> Demoable MVP in ~10-12 weeks. Full production launch in ~18-20 weeks. Built primarily by a DevOps engineer using AI assistance, with no external funding required until post-demo.
+  </div>
+</section>
+
+<!-- ==================== PHASE OVERVIEW ==================== -->
+<section>
+  <h2><span class="num">00.1</span>Phase Overview</h2>
+
+  <div class="diagram">
+    <div class="diagram-title">Development Timeline</div>
+    <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6c5ce7"/></marker>
+      </defs>
+
+      <!-- Timeline line -->
+      <line x1="50" y1="160" x2="960" y2="160" stroke="#2a2a3a" stroke-width="2"/>
+
+      <!-- Phase blocks -->
+      <rect x="50" y="40" width="100" height="90" rx="8" fill="#6c5ce7" fill-opacity="0.15" stroke="#6c5ce7"/>
+      <text x="100" y="65" fill="#6c5ce7" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">P1</text>
+      <text x="100" y="82" fill="#e4e4ef" font-size="10" text-anchor="middle" font-weight="600">Foundation</text>
+      <text x="100" y="96" fill="#8888a0" font-size="9" text-anchor="middle">Wk 1-2</text>
+      <text x="100" y="120" fill="#8888a0" font-size="8" text-anchor="middle">Setup, DB,</text>
+      <text x="100" y="130" fill="#8888a0" font-size="8" text-anchor="middle">MCP Framework</text>
+      <line x1="100" y1="130" x2="100" y2="155" stroke="#6c5ce7" stroke-width="1"/>
+      <circle cx="100" cy="160" r="6" fill="#6c5ce7"/>
+
+      <rect x="170" y="40" width="100" height="90" rx="8" fill="#00b894" fill-opacity="0.15" stroke="#00b894"/>
+      <text x="220" y="65" fill="#00b894" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">P2</text>
+      <text x="220" y="82" fill="#e4e4ef" font-size="10" text-anchor="middle" font-weight="600">MCP Tools</text>
+      <text x="220" y="96" fill="#8888a0" font-size="9" text-anchor="middle">Wk 3-4</text>
+      <text x="220" y="120" fill="#8888a0" font-size="8" text-anchor="middle">Crawler, DDG,</text>
+      <text x="220" y="130" fill="#8888a0" font-size="8" text-anchor="middle">DNS, TechSigs</text>
+      <line x1="220" y1="130" x2="220" y2="155" stroke="#00b894" stroke-width="1"/>
+      <circle cx="220" cy="160" r="6" fill="#00b894"/>
+
+      <rect x="290" y="40" width="115" height="90" rx="8" fill="#00cec9" fill-opacity="0.15" stroke="#00cec9"/>
+      <text x="347" y="65" fill="#00cec9" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">P3</text>
+      <text x="347" y="82" fill="#e4e4ef" font-size="10" text-anchor="middle" font-weight="600">AI Agents</text>
+      <text x="347" y="96" fill="#8888a0" font-size="9" text-anchor="middle">Wk 5-7</text>
+      <text x="347" y="120" fill="#8888a0" font-size="8" text-anchor="middle">Manager, Workers</text>
+      <text x="347" y="130" fill="#8888a0" font-size="8" text-anchor="middle">Queue, Email API</text>
+      <line x1="347" y1="130" x2="347" y2="155" stroke="#00cec9" stroke-width="1"/>
+      <circle cx="347" cy="160" r="6" fill="#00cec9"/>
+
+      <rect x="425" y="40" width="115" height="90" rx="8" fill="#fd79a8" fill-opacity="0.15" stroke="#fd79a8"/>
+      <text x="482" y="65" fill="#fd79a8" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">P4</text>
+      <text x="482" y="82" fill="#e4e4ef" font-size="10" text-anchor="middle" font-weight="600">Frontend MVP</text>
+      <text x="482" y="96" fill="#8888a0" font-size="9" text-anchor="middle">Wk 8-10</text>
+      <text x="482" y="120" fill="#8888a0" font-size="8" text-anchor="middle">Table, Chat,</text>
+      <text x="482" y="130" fill="#8888a0" font-size="8" text-anchor="middle">Upload, Realtime</text>
+      <line x1="482" y1="130" x2="482" y2="155" stroke="#fd79a8" stroke-width="1"/>
+      <circle cx="482" cy="160" r="6" fill="#fd79a8"/>
+
+      <!-- MVP marker -->
+      <rect x="540" y="172" width="56" height="22" rx="4" fill="#00b894" fill-opacity="0.3" stroke="#00b894"/>
+      <text x="568" y="187" fill="#00b894" font-size="10" text-anchor="middle" font-weight="700">MVP ✓</text>
+
+      <rect x="560" y="40" width="100" height="90" rx="8" fill="#fdcb6e" fill-opacity="0.15" stroke="#fdcb6e"/>
+      <text x="610" y="65" fill="#fdcb6e" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">P5</text>
+      <text x="610" y="82" fill="#e4e4ef" font-size="10" text-anchor="middle" font-weight="600">Advanced</text>
+      <text x="610" y="96" fill="#8888a0" font-size="9" text-anchor="middle">Wk 11-13</text>
+      <text x="610" y="120" fill="#8888a0" font-size="8" text-anchor="middle">TechStack, Intel</text>
+      <text x="610" y="130" fill="#8888a0" font-size="8" text-anchor="middle">ProductFit, Score</text>
+      <line x1="610" y1="130" x2="610" y2="155" stroke="#fdcb6e" stroke-width="1"/>
+      <circle cx="610" cy="160" r="6" fill="#fdcb6e"/>
+
+      <rect x="680" y="40" width="100" height="90" rx="8" fill="#f39c12" fill-opacity="0.15" stroke="#f39c12"/>
+      <text x="730" y="65" fill="#f39c12" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">P6</text>
+      <text x="730" y="82" fill="#e4e4ef" font-size="10" text-anchor="middle" font-weight="600">Quality</text>
+      <text x="730" y="96" fill="#8888a0" font-size="9" text-anchor="middle">Wk 14-15</text>
+      <text x="730" y="120" fill="#8888a0" font-size="8" text-anchor="middle">Verifier, Upgrader</text>
+      <text x="730" y="130" fill="#8888a0" font-size="8" text-anchor="middle">Instructions</text>
+      <line x1="730" y1="130" x2="730" y2="155" stroke="#f39c12" stroke-width="1"/>
+      <circle cx="730" cy="160" r="6" fill="#f39c12"/>
+
+      <rect x="800" y="40" width="100" height="90" rx="8" fill="#ff6b6b" fill-opacity="0.15" stroke="#ff6b6b"/>
+      <text x="850" y="65" fill="#ff6b6b" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">P7</text>
+      <text x="850" y="82" fill="#e4e4ef" font-size="10" text-anchor="middle" font-weight="600">Production</text>
+      <text x="850" y="96" fill="#8888a0" font-size="9" text-anchor="middle">Wk 16-18</text>
+      <text x="850" y="120" fill="#8888a0" font-size="8" text-anchor="middle">Auth, Billing</text>
+      <text x="850" y="130" fill="#8888a0" font-size="8" text-anchor="middle">Deploy, Monitor</text>
+      <line x1="850" y1="130" x2="850" y2="155" stroke="#ff6b6b" stroke-width="1"/>
+      <circle cx="850" cy="160" r="6" fill="#ff6b6b"/>
+
+      <rect x="920" y="40" width="55" height="90" rx="8" fill="#74b9ff" fill-opacity="0.15" stroke="#74b9ff"/>
+      <text x="947" y="65" fill="#74b9ff" font-size="10" text-anchor="middle" font-weight="700" font-family="JetBrains Mono">P8</text>
+      <text x="947" y="82" fill="#e4e4ef" font-size="9" text-anchor="middle" font-weight="600">Launch</text>
+      <text x="947" y="96" fill="#8888a0" font-size="9" text-anchor="middle">Wk 19+</text>
+      <text x="947" y="120" fill="#8888a0" font-size="8" text-anchor="middle">Beta, Pain</text>
+      <text x="947" y="130" fill="#8888a0" font-size="8" text-anchor="middle">Engine, APIs</text>
+      <line x1="947" y1="130" x2="947" y2="155" stroke="#74b9ff" stroke-width="1"/>
+      <circle cx="947" cy="160" r="6" fill="#74b9ff"/>
+
+      <!-- Summary stats -->
+      <text x="500" y="240" fill="#e4e4ef" font-size="14" text-anchor="middle" font-weight="700">8 Phases · 28 Stages · 90+ Tasks · 300+ Mini-Tasks</text>
+      <text x="500" y="262" fill="#8888a0" font-size="12" text-anchor="middle">MVP Demoable: Week 10 · Production Ready: Week 18 · Full Platform: Week 20+</text>
+      <text x="500" y="282" fill="#00b894" font-size="11" text-anchor="middle" font-family="JetBrains Mono">Estimated Infrastructure Cost Until Launch: ~$150-400 total (VPS + domain)</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ==================== PHASE 1 ==================== -->
+<section>
+  <h2><span class="num">PHASE 1</span>Foundation &amp; Infrastructure</h2>
+  <p class="section-desc">Set up the project skeleton, database, and MCP framework. Everything else builds on this.</p>
+
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--accent)">P1</div>
+    <div class="phase-info">
+      <h3>Foundation &amp; Infrastructure</h3>
+      <p>Project setup, database schema, MCP server framework, basic API structure</p>
+      <div class="timeline">Weeks 1-2 · 3 Stages · 10 Tasks · ~40 Mini-Tasks</div>
+    </div>
+  </div>
+
+  <!-- Stage 1.1 -->
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">1.1</span> Project Setup &amp; Repository</div>
+
+    <div class="task">
+      <div class="task-title">Task 1.1.1 — Initialize monorepo structure</div>
+      <div class="task-desc">Create the project repository with modular monolith folder structure.</div>
+      <ul class="mini-tasks">
+        <li>Create Git repository with .gitignore (node_modules, .env, dist, etc.)</li>
+        <li>Initialize Node.js project with package.json (Next.js + TypeScript)</li>
+        <li>Create folder structure: /src/modules/ (one folder per module), /src/mcp-servers/, /src/agents/, /src/lib/, /src/config/</li>
+        <li>Set up TypeScript config (tsconfig.json) with strict mode</li>
+        <li>Set up ESLint + Prettier for code formatting</li>
+        <li>Create README.md with project overview and setup instructions</li>
+        <li>Create .env.example with all required environment variables</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 1.1.2 — Configure development environment</div>
+      <div class="task-desc">Local dev setup that mirrors production as closely as possible.</div>
+      <ul class="mini-tasks">
+        <li>Create docker-compose.yml for PostgreSQL + Redis (local dev)</li>
+        <li>Set up environment variable loading (.env → process.env)</li>
+        <li>Configure hot-reload for development (Next.js built-in)</li>
+        <li>Create seed script for initial database data (test users, sample leads)</li>
+        <li>Set up logging library (pino or winston) with structured JSON output</li>
+        <li>Create /scripts/ folder for utility scripts (db migrate, db seed, etc.)</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 1.1.3 — Set up Next.js application shell</div>
+      <div class="task-desc">Basic Next.js app with API routes and pages structure.</div>
+      <ul class="mini-tasks">
+        <li>Initialize Next.js 14+ with App Router</li>
+        <li>Set up Tailwind CSS</li>
+        <li>Create base layout with placeholder header/sidebar</li>
+        <li>Create /app/api/ route structure for backend endpoints</li>
+        <li>Set up WebSocket server (socket.io or native ws) alongside Next.js</li>
+        <li>Test: homepage renders, API route returns JSON, WebSocket connects</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Stage 1.2 -->
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">1.2</span> Database Setup</div>
+
+    <div class="task">
+      <div class="task-title">Task 1.2.1 — PostgreSQL schema design &amp; migration</div>
+      <div class="task-desc">Create all core tables as defined in the architecture document.</div>
+      <ul class="mini-tasks">
+        <li>Choose and install ORM (Prisma recommended for TypeScript — type-safe, auto-migration)</li>
+        <li>Create schema for <code>users</code> table (id, email, password_hash, product_description, plan, credits_balance, created_at)</li>
+        <li>Create schema for <code>companies</code> table (domain PK, name, industry, employee_range, hq_location, founded_year, funding_json, tech_stack_json, pain_signals_json, news_json, last_enriched, sources_json)</li>
+        <li>Create schema for <code>people</code> table (id, company_domain FK, name, title, department, seniority, email, email_confidence, linkedin_url, phone, source_url, last_verified)</li>
+        <li>Create schema for <code>search_cache</code> table (query_hash PK, query_text, engine, results_json, created_at, expires_at)</li>
+        <li>Create schema for <code>enrichment_logs</code> table (id, user_id FK, company_domain, agent, action, result_json, confidence, tokens_used, credits_charged, method_log, timestamp)</li>
+        <li>Create schema for <code>agent_instructions</code> table (agent_name + version composite PK, steps_json, active bool, perf_stats_json, created_at)</li>
+        <li>Create schema for <code>tech_signatures</code> table (id, tech_name, category, detection_type, pattern, confidence_weight)</li>
+        <li>Create schema for <code>credit_transactions</code> table (id, user_id FK, amount, action_type, lead_domain, agent, timestamp)</li>
+        <li>Run initial migration, verify all tables created</li>
+        <li>Create indexes on frequently queried columns (companies.domain, people.company_domain, search_cache.query_hash, enrichment_logs.company_domain)</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 1.2.2 — Redis setup</div>
+      <div class="task-desc">Redis for job queue (Bull) and hot cache.</div>
+      <ul class="mini-tasks">
+        <li>Configure Redis connection in application config</li>
+        <li>Install Bull queue library (npm: bull or bullmq)</li>
+        <li>Create basic queue with test job (enqueue → process → complete)</li>
+        <li>Verify Redis persistence settings (don't lose queue on restart)</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 1.2.3 — Data Access Layer</div>
+      <div class="task-desc">Reusable database query functions for all modules.</div>
+      <ul class="mini-tasks">
+        <li>Create /src/lib/db.ts — Prisma client singleton</li>
+        <li>Create /src/lib/cache.ts — Redis client singleton</li>
+        <li>Create helper functions: getCompanyByDomain(), upsertCompany(), getPersonByCompanyAndRole(), upsertPerson(), getCachedSearch(), cacheSearchResult()</li>
+        <li>Create credit functions: checkBalance(), reserveCredits(), deductCredits(), refundCredits()</li>
+        <li>Write basic tests for each function</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Stage 1.3 -->
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">1.3</span> MCP Framework</div>
+
+    <div class="task">
+      <div class="task-title">Task 1.3.1 — Build MCP server base class</div>
+      <div class="task-desc">A reusable base that all MCP tool servers extend. Standardizes the interface.</div>
+      <ul class="mini-tasks">
+        <li>Create /src/mcp-servers/base-mcp-server.ts with standard MCP interface (name, description, input_schema, execute())</li>
+        <li>Implement input validation against JSON schema</li>
+        <li>Implement structured error responses (MCP error format)</li>
+        <li>Implement logging (every tool call logged with input, output, duration, errors)</li>
+        <li>Implement timeout handling (configurable per tool, default 30s)</li>
+        <li>Create MCP client utility (how agents call MCP servers internally)</li>
+        <li>Create /src/mcp-servers/registry.ts — registers all available MCP servers, allows agents to discover tools</li>
+        <li>Test: create a dummy MCP server, call it via MCP client, verify structured response</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 1.3.2 — Build DB Cache MCP Server</div>
+      <div class="task-desc">First real MCP server. Agents call this before any external tool.</div>
+      <ul class="mini-tasks">
+        <li>Implement db_cache MCP server extending base class</li>
+        <li>Actions: lookup_company, lookup_person, lookup_search, store_company, store_person, store_search</li>
+        <li>Implement freshness check logic (30/90/180 day rules per data type)</li>
+        <li>Return cache hit with original confidence adjusted for age, or cache miss</li>
+        <li>Test: store a company, retrieve it, verify freshness logic works</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PHASE 2 ==================== -->
+<section>
+  <h2><span class="num">PHASE 2</span>MCP Tool Layer</h2>
+  <p class="section-desc">Build all the tools that agents will use. Each one is an independent MCP server.</p>
+
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--green)">P2</div>
+    <div class="phase-info">
+      <h3>MCP Tool Layer</h3>
+      <p>Web Crawler, DDG Search, DNS/MX, Tech Signatures, Email Verification API</p>
+      <div class="timeline">Weeks 3-4 · 5 Stages · 12 Tasks · ~55 Mini-Tasks</div>
+    </div>
+  </div>
+
+  <!-- Stage 2.1 -->
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">2.1</span> Web Crawler MCP Server</div>
+
+    <div class="task">
+      <div class="task-title">Task 2.1.1 — Light mode crawler (HTTP)</div>
+      <div class="task-desc">Simple HTTP request crawler for static pages. Handles 70% of websites.</div>
+      <ul class="mini-tasks">
+        <li>Install HTTP client (axios or node-fetch)</li>
+        <li>Implement request with browser User-Agent rotation (5+ realistic UA strings)</li>
+        <li>Implement robots.txt checking (fetch and parse before crawling)</li>
+        <li>Implement response handling (follow redirects, handle 403/404/500, timeout at 10s)</li>
+        <li>Implement content extraction: raw HTML, page title, meta tags (description, keywords, og:*)</li>
+        <li>Implement text cleaning (strip scripts, styles, nav, footer → meaningful body text)</li>
+        <li>Extract all script tag src attributes (for tech stack detection)</li>
+        <li>Extract all HTTP response headers (for tech stack detection)</li>
+        <li>Test against 10 sample websites (static sites, WordPress, company pages)</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 2.1.2 — Heavy mode crawler (Headless browser)</div>
+      <div class="task-desc">Playwright-based crawler for JavaScript-rendered SPAs.</div>
+      <ul class="mini-tasks">
+        <li>Install Playwright with Chromium</li>
+        <li>Implement page load with configurable wait (wait for networkidle or domcontentloaded)</li>
+        <li>Extract rendered HTML after JavaScript execution</li>
+        <li>Extract all cookies set by the page (for tech stack detection)</li>
+        <li>Implement page screenshot capability (for debugging/future use)</li>
+        <li>Implement memory/resource cleanup (close browser context after each crawl)</li>
+        <li>Test against React/Vue SPAs (try Vercel, Shopify stores, etc.)</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 2.1.3 — Auto-detect mode &amp; MCP wrapper</div>
+      <div class="task-desc">Smart mode selection and MCP server interface.</div>
+      <ul class="mini-tasks">
+        <li>Implement auto-detect logic: try light first → if HTML &lt;1KB or contains "enable JavaScript" or "noscript" → retry heavy</li>
+        <li>Wrap in MCP server interface (name: web_crawl, inputs: url, mode, extract)</li>
+        <li>Implement same-domain rate limiting (1-2s delay between requests to same domain)</li>
+        <li>Implement response size limit (max 5MB to prevent memory issues)</li>
+        <li>Return structured output: {text, title, meta_tags, raw_html, script_sources, headers, cookies, status_code, mode_used, fetch_time_ms}</li>
+        <li>Register in MCP server registry</li>
+        <li>Test: 20 diverse URLs, verify auto-detect works, verify structured output</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Stage 2.2 -->
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">2.2</span> DDG Search MCP Server</div>
+
+    <div class="task">
+      <div class="task-title">Task 2.2.1 — DuckDuckGo search integration</div>
+      <div class="task-desc">Wrap the duckduckgo_search Python library as an MCP server.</div>
+      <ul class="mini-tasks">
+        <li>Install duckduckgo_search Python library (pip install duckduckgo_search)</li>
+        <li>Create Python script/microservice that accepts search queries and returns results</li>
+        <li>Implement Node.js ↔ Python bridge (child_process.exec, or run Python as HTTP microservice on localhost)</li>
+        <li>Implement rate limiting: max 20 queries/min, 2-3s delay between calls</li>
+        <li>Implement region rotation (rotate between wt-wt, us-en, uk-en, in-en)</li>
+        <li>Implement exponential backoff on rate limit errors (429, timeout)</li>
+        <li>Test: 20 sample B2B queries, verify results quality</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 2.2.2 — Search caching layer</div>
+      <div class="task-desc">Every search result cached in database. Same query = instant return.</div>
+      <ul class="mini-tasks">
+        <li>Generate query hash (SHA256 of lowercase trimmed query + region)</li>
+        <li>Before executing DDG search, check search_cache table</li>
+        <li>If cache hit and not expired (7-30 days based on config), return cached results</li>
+        <li>If cache miss or expired, execute DDG search, store in cache, return results</li>
+        <li>Implement cache expiry configuration (per-query-type if needed)</li>
+        <li>Test: same query twice → second should be instant, verify cache hit logging</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 2.2.3 — MCP server wrapper with abstraction</div>
+      <div class="task-desc">MCP interface that agents call. Backend swappable to SerpAPI later.</div>
+      <ul class="mini-tasks">
+        <li>Create MCP server (name: ddg_search, inputs: query, max_results, region)</li>
+        <li>Create search abstraction layer (/src/lib/search-provider.ts) — interface that DDG implements, SerpAPI can implement later</li>
+        <li>Return structured output: {results: [{title, url, snippet}], source: "ddg", cached: bool, query_hash}</li>
+        <li>Register in MCP server registry</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Stage 2.3 -->
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">2.3</span> DNS/MX Lookup MCP Server</div>
+
+    <div class="task">
+      <div class="task-title">Task 2.3.1 — DNS resolution tool</div>
+      <div class="task-desc">Pure code DNS queries. Free, fast, no external dependencies.</div>
+      <ul class="mini-tasks">
+        <li>Use Node.js built-in dns.promises module (or dnspython if Python)</li>
+        <li>Implement MX record lookup → returns mail server hostnames + priority</li>
+        <li>Implement A record lookup → returns IP addresses</li>
+        <li>Implement CNAME record lookup → returns canonical names (platform detection)</li>
+        <li>Implement NS record lookup → returns nameservers (DNS provider detection)</li>
+        <li>Implement TXT record lookup → returns SPF, DKIM, verification records</li>
+        <li>Map MX records to known email providers (google.com → Google Workspace, outlook.com → Microsoft 365, etc.)</li>
+        <li>Map A/CNAME to known hosting providers (Cloudflare IP ranges, AWS, Heroku, Netlify, Vercel)</li>
+        <li>Create MCP server (name: dns_mx_lookup, inputs: domain, record_types[])</li>
+        <li>Return structured output: {mx: [...], a: [...], cname: [...], ns: [...], txt: [...], inferred_email_provider, inferred_hosting}</li>
+        <li>Register in MCP server registry</li>
+        <li>Test: 20 domains, verify MX provider detection accuracy</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Stage 2.4 -->
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">2.4</span> Tech Signature Matcher MCP Server</div>
+
+    <div class="task">
+      <div class="task-title">Task 2.4.1 — Build signature database</div>
+      <div class="task-desc">JSON file of technology detection patterns. Start with 50-100 tools.</div>
+      <ul class="mini-tasks">
+        <li>Study Wappalyzer open-source patterns on GitHub for reference</li>
+        <li>Define signature schema: {name, category, checks: [{type: "html"|"header"|"cookie"|"script"|"dns"|"meta", pattern: "regex or string", confidence: 0-100}]}</li>
+        <li>Add CRM signatures: Salesforce, HubSpot, Pipedrive, Zoho, Freshsales (10)</li>
+        <li>Add Marketing signatures: Mailchimp, Klaviyo, ActiveCampaign, SendGrid, Brevo (10)</li>
+        <li>Add Analytics signatures: GA4, Mixpanel, Amplitude, Hotjar, Heap, PostHog, Segment (10)</li>
+        <li>Add Support signatures: Intercom, Zendesk, Freshdesk, Drift, Crisp, Tidio (10)</li>
+        <li>Add Infrastructure signatures: Cloudflare, AWS, GCP, Azure, Vercel, Netlify, Heroku (10)</li>
+        <li>Add CMS signatures: WordPress, Shopify, Webflow, Wix, Squarespace (10)</li>
+        <li>Add Payment signatures: Stripe, PayPal, Razorpay, Braintree (5)</li>
+        <li>Add Ad pixel signatures: Meta, Google Ads, LinkedIn, Twitter (5)</li>
+        <li>Add Security signatures: common WAF patterns, SSL providers (5)</li>
+        <li>Store in /src/data/tech-signatures.json, loadable at startup</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 2.4.2 — Pattern matching engine</div>
+      <div class="task-desc">Code that takes raw HTML + headers + DNS and returns detected technologies.</div>
+      <ul class="mini-tasks">
+        <li>Implement HTML body scanner (regex/string match against page content)</li>
+        <li>Implement script src scanner (match known CDN/library URLs)</li>
+        <li>Implement HTTP header scanner (match known header patterns)</li>
+        <li>Implement cookie name scanner (match known cookie patterns)</li>
+        <li>Implement meta tag scanner (match generator, framework-specific metas)</li>
+        <li>Implement DNS-based detection (use results from dns_mx_lookup)</li>
+        <li>Aggregate detections: if same tech detected by multiple methods, boost confidence</li>
+        <li>Create MCP server (name: tech_signatures, inputs: html, headers, cookies, dns_results)</li>
+        <li>Return: {technologies: [{name, category, detection_method, confidence}]}</li>
+        <li>Register in MCP server registry</li>
+        <li>Test: 30 well-known websites, verify detection accuracy against BuiltWith results</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Stage 2.5 -->
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">2.5</span> Email Verification API (Internal Service)</div>
+
+    <div class="task">
+      <div class="task-title">Task 2.5.1 — Email pattern generator</div>
+      <div class="task-desc">Pure code function that generates candidate emails from name + domain.</div>
+      <ul class="mini-tasks">
+        <li>Implement name parser: handle "Priya Sharma", "Dr. Raj Kumar Jr.", "Mary-Jane Watson", "van der Berg"</li>
+        <li>Generate standard patterns: first.last@, first@, flast@, firstlast@, last.first@, f.last@, first_last@</li>
+        <li>Handle edge cases: hyphens, apostrophes, prefixes (Dr/Mr/Mrs), suffixes (Jr/Sr/III)</li>
+        <li>Return ordered list of candidates (most common pattern first)</li>
+        <li>Test: 20 diverse names including non-Western naming conventions</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 2.5.2 — SMTP verification engine</div>
+      <div class="task-desc">The core verification logic. MX lookup → catch-all → SMTP probe.</div>
+      <ul class="mini-tasks">
+        <li>Implement MX record lookup for the target domain (reuse dns_mx_lookup)</li>
+        <li>Implement SMTP connection to mail server (net.createConnection or nodemailer smtp-connection)</li>
+        <li>Implement HELO/EHLO handshake</li>
+        <li>Implement MAIL FROM (use a valid sender address from your verification domain)</li>
+        <li>Implement catch-all detection: RCPT TO a random fake address → if server says 250, it's catch-all</li>
+        <li>Implement per-candidate RCPT TO: for each candidate email, check if 250 (exists) or 550 (rejected)</li>
+        <li>Log exact SMTP response codes per candidate</li>
+        <li>Implement timeout handling (5s per SMTP command)</li>
+        <li>Implement connection pooling (reuse connection for multiple candidates to same server)</li>
+        <li>Implement rate limiting: max 5 connections/min per mail server</li>
+        <li>Test: verify known-valid and known-invalid addresses, test catch-all domains</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 2.5.3 — MCP server wrapper</div>
+      <div class="task-desc">Single MCP call from agents: send candidates, get full report back.</div>
+      <ul class="mini-tasks">
+        <li>Create MCP server (name: verify_emails, inputs: domain, candidates[])</li>
+        <li>Combine pattern generator + SMTP verifier into single pipeline</li>
+        <li>Return: {best_email, confidence, per_email_results: [{email, smtp_code, is_valid, method}], is_catch_all, mx_provider, verification_steps_log}</li>
+        <li>Register in MCP server registry</li>
+        <li>Test: 10 real domains with known contacts, verify accuracy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PHASE 3 ==================== -->
+<section>
+  <h2><span class="num">PHASE 3</span>AI Agent Core</h2>
+  <p class="section-desc">Build the brain of the system — Manager Agent, Task Manager, and first worker agents.</p>
+
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--accent2)">P3</div>
+    <div class="phase-info">
+      <h3>AI Agent Core</h3>
+      <p>OpenRouter integration, Manager Agent, Task Manager queue, People Finder, Email Agent</p>
+      <div class="timeline">Weeks 5-7 · 5 Stages · 14 Tasks · ~65 Mini-Tasks</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">3.1</span> OpenRouter Integration</div>
+
+    <div class="task">
+      <div class="task-title">Task 3.1.1 — OpenRouter API client</div>
+      <div class="task-desc">Reusable client for calling any LLM via OpenRouter.</div>
+      <ul class="mini-tasks">
+        <li>Create /src/lib/openrouter.ts — API client with authentication</li>
+        <li>Implement chat completion with tool/function calling support</li>
+        <li>Implement model selection from config (per-agent model assignment)</li>
+        <li>Implement token counting and cost tracking per call</li>
+        <li>Implement retry logic (rate limit → backoff, timeout → retry once)</li>
+        <li>Implement streaming support (for Manager agent's user-facing responses)</li>
+        <li>Create model config file: /src/config/models.ts — maps agent names to model IDs</li>
+        <li>Test: call a small model with a simple prompt, verify response structure</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 3.1.2 — Agent base class</div>
+      <div class="task-desc">Reusable base that all AI agents extend.</div>
+      <ul class="mini-tasks">
+        <li>Create /src/agents/base-agent.ts with: name, system_prompt, model_id, available_tools[], execute()</li>
+        <li>Implement tool calling loop: agent sends message → model responds with tool call → execute tool via MCP → feed result back → repeat until final answer</li>
+        <li>Implement max iteration limit (prevent infinite tool-calling loops, default 10)</li>
+        <li>Implement token usage tracking per agent execution</li>
+        <li>Implement structured JSON output parsing (worker agents must return JSON)</li>
+        <li>Implement error handling: model timeout, invalid JSON, tool failure</li>
+        <li>Implement logging: every agent call logged with input, output, tools used, tokens, duration</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">3.2</span> Manager Agent</div>
+
+    <div class="task">
+      <div class="task-title">Task 3.2.1 — Manager Agent implementation</div>
+      <div class="task-desc">The user-facing agent that understands requests and routes tasks.</div>
+      <ul class="mini-tasks">
+        <li>Create /src/agents/manager-agent.ts extending base agent</li>
+        <li>Write system prompt: role definition, available worker agents, JSON task format, conversation rules</li>
+        <li>Implement NLP → JSON task plan conversion (user says "find CEO email" → [{agent: people_finder, action: find_person, role: CEO}, {agent: email_agent, action: find_email, depends_on: people_finder}])</li>
+        <li>Implement batch detection: "for all companies" → create task for each row</li>
+        <li>Implement follow-up context: "now do the same for marketing" → understand "same" refers to previous enrichment type</li>
+        <li>Implement result formatting: convert JSON results from workers into natural language for user</li>
+        <li>Implement progress update messages: "Processing batch 1/4..." format</li>
+        <li>Implement product description context injection (user's product description included in relevant prompts)</li>
+        <li>Test: 20 sample user requests, verify correct task plan generation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">3.3</span> Task Manager (Code-Based Queue)</div>
+
+    <div class="task">
+      <div class="task-title">Task 3.3.1 — Job queue implementation</div>
+      <div class="task-desc">Bull queue that manages batching, parallelization, and progress.</div>
+      <ul class="mini-tasks">
+        <li>Create /src/modules/task-manager/queue.ts — Bull queue setup</li>
+        <li>Implement job creation: Manager sends task plan → Task Manager creates Bull jobs</li>
+        <li>Implement batch splitting: 200 leads → 4 batches of 50</li>
+        <li>Implement dependency tracking: Email Agent jobs wait until People Finder job for same lead completes</li>
+        <li>Implement parallel dispatch: independent agents (People Finder, Tech Stack, Company Intel) start simultaneously</li>
+        <li>Implement per-lead status tracking: pending → processing → completed → failed</li>
+        <li>Implement batch progress aggregation: "Batch 2: 37/50 complete"</li>
+        <li>Push progress updates to Manager via internal event emitter</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 3.3.2 — Rate limiter</div>
+      <div class="task-desc">Global rate limits across all concurrent jobs.</div>
+      <ul class="mini-tasks">
+        <li>Create /src/modules/task-manager/rate-limiter.ts</li>
+        <li>Implement DDG search limiter: max 20 queries/min globally</li>
+        <li>Implement crawler limiter: max 2 req/s to same domain</li>
+        <li>Implement SMTP limiter: max 5 connections/min per target mail server</li>
+        <li>Implement OpenRouter limiter: respect model-specific rate limits</li>
+        <li>Implement backpressure: if rate limit hit, delay job processing (don't fail)</li>
+        <li>Test: submit 100 concurrent DDG search jobs, verify max 20/min executed</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 3.3.3 — Retry &amp; failure handling</div>
+      <ul class="mini-tasks">
+        <li>Implement retry policy: fail → retry after 30s → retry after 5min → mark permanently failed</li>
+        <li>Log all failures with error details to enrichment_logs</li>
+        <li>On permanent failure: report to Manager, mark lead row as "failed" in table</li>
+        <li>Implement priority system: paid users' jobs processed before free users</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">3.4</span> People Finder Agent</div>
+
+    <div class="task">
+      <div class="task-title">Task 3.4.1 — People Finder implementation</div>
+      <div class="task-desc">First worker agent. Finds people by role at companies.</div>
+      <ul class="mini-tasks">
+        <li>Create /src/agents/people-finder.ts extending base agent</li>
+        <li>Write system prompt: role, available MCP tools (db_cache, ddg_search, web_crawl), JSON output format, step-by-step instructions</li>
+        <li>Create initial instruction set v1 and store in agent_instructions table</li>
+        <li>Instruction steps: 1) db_cache lookup 2) DDG search "[Company] [Role]" 3) crawl company /about and /team pages 4) DDG site:linkedin.com search 5) verify across 2+ sources</li>
+        <li>Implement role normalization: "marketing head" → search for CMO, VP Marketing, Head of Marketing, Marketing Director</li>
+        <li>Implement multi-person support: find multiple contacts if requested</li>
+        <li>Implement confidence scoring based on source quality rules</li>
+        <li>Log method_log (which tools were called, in what order, what worked)</li>
+        <li>Cache successful results in db_cache via MCP call</li>
+        <li>Test: 20 companies × "find CTO" → measure success rate and accuracy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">3.5</span> Email Agent</div>
+
+    <div class="task">
+      <div class="task-title">Task 3.5.1 — Email Agent implementation</div>
+      <div class="task-desc">Takes person name + domain from People Finder, returns verified email.</div>
+      <ul class="mini-tasks">
+        <li>Create /src/agents/email-agent.ts extending base agent</li>
+        <li>Write system prompt: role, available MCP tools (verify_emails), JSON output format</li>
+        <li>Agent logic: receive person name + domain → call verify_emails MCP server (single call) → parse response → select best email → return with confidence</li>
+        <li>Implement confidence scoring: SMTP verified + non-catch-all = 85-92%, catch-all = 45-60%, no verification = 30-45%</li>
+        <li>This agent is mostly a thin wrapper around the verification MCP server — minimal AI needed</li>
+        <li>Test: 10 real people at known companies, verify email accuracy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight green">
+    <strong>End of Phase 3 checkpoint:</strong> At this point, you have a working backend system. You can feed it a company name and role, and it will find the person and their verified email. Not yet user-facing, but testable via API calls or scripts. This is a good internal demo point.
+  </div>
+</section>
+
+<!-- ==================== PHASE 4 ==================== -->
+<section>
+  <h2><span class="num">PHASE 4</span>Frontend MVP</h2>
+  <p class="section-desc">Build the user-facing application. Table + Chat Panel + File Upload + Real-time updates.</p>
+
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--accent3)">P4</div>
+    <div class="phase-info">
+      <h3>Frontend MVP</h3>
+      <p>Table UI, AI Chat Panel, CSV/Excel upload, WebSocket real-time progress</p>
+      <div class="timeline">Weeks 8-10 · 4 Stages · 12 Tasks · ~55 Mini-Tasks</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">4.1</span> Data Table Component</div>
+
+    <div class="task">
+      <div class="task-title">Task 4.1.1 — TanStack Table integration</div>
+      <ul class="mini-tasks">
+        <li>Install TanStack Table (React Table v8)</li>
+        <li>Create /src/components/DataTable.tsx — main table component</li>
+        <li>Implement dynamic columns (generated from uploaded CSV headers + enrichment columns)</li>
+        <li>Implement sorting (click column header to sort asc/desc)</li>
+        <li>Implement filtering (text filter per column, global search)</li>
+        <li>Implement virtual scrolling (render only visible rows — handles 10K+ rows)</li>
+        <li>Implement row selection (checkboxes for bulk operations)</li>
+        <li>Implement column resizing and reordering</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 4.1.2 — Confidence indicators</div>
+      <ul class="mini-tasks">
+        <li>Add colored dot next to each enriched cell (green/yellow/red based on confidence)</li>
+        <li>Create cell detail popover: click dot → shows confidence score, source URL, method, timestamp</li>
+        <li>Implement "hide low confidence" toggle (hide cells below 30%)</li>
+        <li>Style loading state per cell: spinner while enrichment in progress</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 4.1.3 — Export functionality</div>
+      <ul class="mini-tasks">
+        <li>Implement CSV export (Papa Parse unparse)</li>
+        <li>Implement XLSX export (SheetJS writeFile)</li>
+        <li>Include confidence scores as separate columns in export</li>
+        <li>Include source URLs as separate columns in export</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">4.2</span> AI Chat Panel</div>
+
+    <div class="task">
+      <div class="task-title">Task 4.2.1 — Chat UI component</div>
+      <ul class="mini-tasks">
+        <li>Create /src/components/ChatPanel.tsx — right sidebar panel</li>
+        <li>Implement message bubbles (user messages right-aligned, AI messages left-aligned)</li>
+        <li>Implement text input with send button and Enter key submit</li>
+        <li>Implement auto-scroll to latest message</li>
+        <li>Implement streaming response display (tokens appear as they arrive)</li>
+        <li>Implement progress update display (distinct from chat messages — maybe a status bar)</li>
+        <li>Implement conversation history scroll (user can see previous messages)</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 4.2.2 — Chat ↔ Backend integration</div>
+      <ul class="mini-tasks">
+        <li>Connect chat to WebSocket for real-time communication</li>
+        <li>Send user message → API route → Manager Agent → stream response back</li>
+        <li>Receive enrichment progress updates via WebSocket → display in chat</li>
+        <li>Implement conversation context: Manager agent receives full chat history for follow-up understanding</li>
+        <li>Implement product description input: first-time prompt "What does your product do?" → persists in user settings</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">4.3</span> File Upload</div>
+
+    <div class="task">
+      <div class="task-title">Task 4.3.1 — Upload component</div>
+      <ul class="mini-tasks">
+        <li>Create drag-and-drop zone + file picker button</li>
+        <li>Accept CSV, XLSX, XLS files</li>
+        <li>Implement file size validation (max 10MB)</li>
+        <li>Show upload progress indicator</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 4.3.2 — File parsing &amp; column mapping</div>
+      <ul class="mini-tasks">
+        <li>Install Papa Parse (CSV) + SheetJS (Excel)</li>
+        <li>Parse uploaded file into JSON rows</li>
+        <li>Auto-detect column types: identify which column is company name, domain, contact name, email, etc.</li>
+        <li>If ambiguous, prompt user via chat: "I see a column called 'Website' — is this the company domain?"</li>
+        <li>Store parsed data in database linked to user session</li>
+        <li>Populate table with parsed data</li>
+        <li>Display row count and detected columns in chat: "Loaded 200 companies with columns: Name, Domain, City"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">4.4</span> Real-Time Updates</div>
+
+    <div class="task">
+      <div class="task-title">Task 4.4.1 — WebSocket progress pipeline</div>
+      <ul class="mini-tasks">
+        <li>Task Manager emits events: lead_started, lead_completed, lead_failed, batch_completed, job_completed</li>
+        <li>Backend WebSocket handler forwards events to connected client</li>
+        <li>Frontend receives events and updates: individual table cells (data + confidence dot), chat panel progress messages, overall progress bar</li>
+        <li>Implement reconnection logic (if WebSocket drops, auto-reconnect and sync state)</li>
+        <li>Test: upload 50 leads, trigger enrichment, verify real-time cell updates</li>
+      </ul>
+    </div>
+
+    <div class="task">
+      <div class="task-title">Task 4.4.2 — End-to-end integration test</div>
+      <ul class="mini-tasks">
+        <li>Upload a CSV with 20 test companies</li>
+        <li>Type "Find the CEO and their email for all companies" in chat</li>
+        <li>Verify: Manager understands, creates tasks, Task Manager queues batches, People Finder finds names, Email Agent verifies emails, results appear in table cells in real-time with confidence dots</li>
+        <li>Verify: chat shows progress updates and final summary</li>
+        <li>Verify: export works with enriched data + confidence columns</li>
+        <li>Fix all integration bugs found during this test</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight green">
+    <strong>🎯 MVP COMPLETE at end of Phase 4.</strong> You now have a working product: upload CSV → talk to AI → get enriched contact data with confidence scores → export results. This is demoable to your boss and potential investors. Phases 5-8 add depth, quality, and production-readiness.
+  </div>
+</section>
+
+<!-- ==================== PHASE 5 ==================== -->
+<section>
+  <h2><span class="num">PHASE 5</span>Advanced Enrichment</h2>
+  <p class="section-desc">Add the remaining worker agents that make the product genuinely valuable beyond basic contact lookup.</p>
+
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--accent4)">P5</div>
+    <div class="phase-info">
+      <h3>Advanced Enrichment Agents</h3>
+      <p>Tech Stack Analyzer, Company Intelligence, Product Fit Analyzer, Confidence Scoring Engine</p>
+      <div class="timeline">Weeks 11-13 · 4 Stages · 8 Tasks · ~40 Mini-Tasks</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">5.1</span> Tech Stack Analyzer Agent</div>
+    <div class="task">
+      <div class="task-title">Task 5.1.1 — Agent implementation</div>
+      <ul class="mini-tasks">
+        <li>Create /src/agents/tech-stack-agent.ts — mostly orchestrates code-based tools</li>
+        <li>Agent flow: call web_crawl → call dns_mx_lookup → call tech_signatures with combined data → return results</li>
+        <li>Implement confidence aggregation (multiple detection methods for same tech → higher confidence)</li>
+        <li>Create instruction set v1 with step-by-step process</li>
+        <li>Test: 30 company websites, compare against BuiltWith results</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">5.2</span> Company Intelligence Agent</div>
+    <div class="task">
+      <div class="task-title">Task 5.2.1 — Agent implementation</div>
+      <ul class="mini-tasks">
+        <li>Create /src/agents/company-intel-agent.ts</li>
+        <li>Write system prompt: extract firmographic data from search results and web pages</li>
+        <li>Instruction steps: 1) db_cache check 2) DDG search "[Company] about/overview" 3) crawl company about page 4) DDG search "[Company] funding/revenue" 5) crawl /careers for hiring signals</li>
+        <li>Implement structured extraction: industry, employee range, location, founded year, funding, news</li>
+        <li>Implement confidence scoring per data point based on source</li>
+        <li>Cache results in db_cache</li>
+        <li>Test: 20 companies, verify data accuracy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">5.3</span> Product Fit Analyzer Agent (Differentiator)</div>
+    <div class="task">
+      <div class="task-title">Task 5.3.1 — Agent implementation</div>
+      <ul class="mini-tasks">
+        <li>Create /src/agents/product-fit-agent.ts</li>
+        <li>Write system prompt: analyze enriched data + user's product description → generate personalized outreach angle</li>
+        <li>Input: all data from other agents (tech stack, pain signals, company info, contact info) + user's product description</li>
+        <li>Output: fit_score (0-100), pain_points[], current_solution, outreach_angle, switching_difficulty</li>
+        <li>Use LARGEST model available — this is the premium feature</li>
+        <li>Implement examples in system prompt for output quality (few-shot prompting)</li>
+        <li>Test: 10 companies × 3 different product descriptions, evaluate outreach angle quality</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">5.4</span> Confidence Scoring Engine (Formalized)</div>
+    <div class="task">
+      <div class="task-title">Task 5.4.1 — Centralized scoring module</div>
+      <ul class="mini-tasks">
+        <li>Create /src/modules/confidence/engine.ts — centralized scoring logic</li>
+        <li>Implement all scoring rules from architecture doc (source quality → score ranges)</li>
+        <li>Implement adjustment rules: verifier confirms (+5-10%), multi-agent agreement (+10%, cap 98%), cache age penalties (-15% / -30%)</li>
+        <li>Ensure all agents call this module instead of computing confidence independently</li>
+        <li>Create /src/modules/confidence/display.ts — maps scores to colors (green/yellow/red) and labels</li>
+        <li>Test: unit tests for every scoring rule and adjustment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PHASE 6 ==================== -->
+<section>
+  <h2><span class="num">PHASE 6</span>Quality &amp; Self-Improvement</h2>
+  <p class="section-desc">Add the Verifier agent, the agent instruction system, and the Upgrader agent.</p>
+
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--orange)">P6</div>
+    <div class="phase-info">
+      <h3>Quality &amp; Self-Improvement</h3>
+      <p>Verifier Agent, versioned instruction system, Upgrader Agent, A/B testing framework</p>
+      <div class="timeline">Weeks 14-15 · 3 Stages · 7 Tasks · ~35 Mini-Tasks</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">6.1</span> Verifier Agent</div>
+    <div class="task">
+      <div class="task-title">Task 6.1.1 — Verifier implementation</div>
+      <ul class="mini-tasks">
+        <li>Create /src/agents/verifier-agent.ts</li>
+        <li>Configure to use DIFFERENT model family than worker agents</li>
+        <li>Input: agent output JSON + raw source data (crawled pages, search results)</li>
+        <li>Implement claim verification: check if each data point is supported by source material</li>
+        <li>Implement independent cross-check: DDG search to verify claims from different angle</li>
+        <li>Output: verified (bool), issues[], adjusted_confidence, corrected_data</li>
+        <li>Implement selective triggering: only run on confidence &lt;75% + random 10% sample</li>
+        <li>Test: feed known hallucinated data, verify Verifier catches it</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">6.2</span> Agent Instruction System</div>
+    <div class="task">
+      <div class="task-title">Task 6.2.1 — Versioned instruction framework</div>
+      <ul class="mini-tasks">
+        <li>Create /src/modules/instructions/manager.ts — loads active instructions for each agent</li>
+        <li>Implement version management: create new version, activate/deactivate, rollback</li>
+        <li>Inject instructions into agent system prompts at runtime</li>
+        <li>Create admin API endpoint: GET/POST/PUT /api/admin/instructions</li>
+        <li>Implement instruction performance tracking: link enrichment_logs to instruction version used</li>
+      </ul>
+    </div>
+    <div class="task">
+      <div class="task-title">Task 6.2.2 — Method discovery logging</div>
+      <ul class="mini-tasks">
+        <li>When an agent succeeds using a method NOT in its instructions, log it: {agent, method, source, result, confidence, instruction_version}</li>
+        <li>Create database table or enrichment_log field for method discoveries</li>
+        <li>Create admin view: list of discovered methods with frequency and success rate</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">6.3</span> Upgrader Agent</div>
+    <div class="task">
+      <div class="task-title">Task 6.3.1 — Upgrader implementation</div>
+      <ul class="mini-tasks">
+        <li>Create /src/agents/upgrader-agent.ts</li>
+        <li>Implement as scheduled job (cron: daily or weekly)</li>
+        <li>Query enrichment_logs for: failure patterns, method discoveries, confidence accuracy</li>
+        <li>Analyze patterns and generate improvement proposals</li>
+        <li>Store proposals in database with: proposed change, evidence (stats), risk assessment</li>
+        <li>Create admin notification: email or dashboard alert when proposals are ready</li>
+      </ul>
+    </div>
+    <div class="task">
+      <div class="task-title">Task 6.3.2 — A/B testing framework</div>
+      <ul class="mini-tasks">
+        <li>Implement instruction A/B split: assign 50% of leads to v12, 50% to v13</li>
+        <li>Track metrics per version: success rate, avg confidence, avg time, error rate</li>
+        <li>After 1 week or N leads (whichever first), compare metrics</li>
+        <li>Create admin view showing A/B test results with recommendation</li>
+        <li>Implement one-click promote (winner → 100%) or rollback</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PHASE 7 ==================== -->
+<section>
+  <h2><span class="num">PHASE 7</span>Production Ready</h2>
+  <p class="section-desc">Authentication, billing, deployment, monitoring — everything needed to go live.</p>
+
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--red)">P7</div>
+    <div class="phase-info">
+      <h3>Production Ready</h3>
+      <p>User auth, credit billing, deployment pipeline, monitoring, security hardening</p>
+      <div class="timeline">Weeks 16-18 · 4 Stages · 12 Tasks · ~50 Mini-Tasks</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">7.1</span> Authentication &amp; User Management</div>
+    <div class="task">
+      <div class="task-title">Task 7.1.1 — Auth system</div>
+      <ul class="mini-tasks">
+        <li>Implement registration (email + password) with email verification</li>
+        <li>Implement login with JWT token generation</li>
+        <li>Implement password reset flow</li>
+        <li>Implement session management (token refresh, expiry)</li>
+        <li>Implement middleware: protect API routes, inject user context</li>
+        <li>Create login/register pages with Tailwind styling</li>
+        <li>Consider: NextAuth.js for faster implementation with OAuth providers (Google, GitHub) later</li>
+      </ul>
+    </div>
+    <div class="task">
+      <div class="task-title">Task 7.1.2 — User settings &amp; product description</div>
+      <ul class="mini-tasks">
+        <li>Create settings page: update profile, change password, set product description</li>
+        <li>Product description persists across sessions and enrichment requests</li>
+        <li>Display current plan and credit balance in header/sidebar</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">7.2</span> Credit System &amp; Billing</div>
+    <div class="task">
+      <div class="task-title">Task 7.2.1 — Credit management</div>
+      <ul class="mini-tasks">
+        <li>Implement credit reservation before enrichment starts (reserve estimated credits)</li>
+        <li>Implement credit deduction on successful enrichment (per-action costs from architecture doc)</li>
+        <li>Implement credit refund on failed enrichment (partial or full)</li>
+        <li>Implement credit rollover logic (paid plans roll over, free resets monthly)</li>
+        <li>Create credit usage dashboard: spend by action type, by date, remaining balance</li>
+        <li>Implement credit warnings: "You have 50 credits remaining" alert</li>
+      </ul>
+    </div>
+    <div class="task">
+      <div class="task-title">Task 7.2.2 — Payment integration</div>
+      <ul class="mini-tasks">
+        <li>Integrate Stripe (or Razorpay for Indian users) for subscription billing</li>
+        <li>Create pricing page with plan comparison (Free, Starter, Growth)</li>
+        <li>Implement subscription creation, upgrade, downgrade, cancellation</li>
+        <li>Implement credit top-up purchase (one-time credit packs)</li>
+        <li>Implement webhooks for payment events (successful charge, failed charge, subscription cancelled)</li>
+        <li>Test: complete purchase flow end-to-end with Stripe test mode</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">7.3</span> Deployment &amp; DevOps</div>
+    <div class="task">
+      <div class="task-title">Task 7.3.1 — Server setup</div>
+      <ul class="mini-tasks">
+        <li>Provision VPS (4 vCPU, 8GB RAM — Hetzner or DigitalOcean, ~$20-40/mo)</li>
+        <li>Install Node.js, PostgreSQL, Redis, Playwright/Chromium</li>
+        <li>Set up Nginx as reverse proxy (SSL termination, static file serving)</li>
+        <li>Set up Cloudflare DNS + SSL certificate</li>
+        <li>Configure firewall (only expose ports 80, 443, SSH)</li>
+        <li>Set up dedicated IP for SMTP verification (separate from main server IP)</li>
+      </ul>
+    </div>
+    <div class="task">
+      <div class="task-title">Task 7.3.2 — CI/CD pipeline</div>
+      <ul class="mini-tasks">
+        <li>Set up GitHub Actions (or GitLab CI) for automated testing on push</li>
+        <li>Set up automated deployment: push to main → build → deploy to server</li>
+        <li>Implement zero-downtime deployment (PM2 cluster mode or similar)</li>
+        <li>Create database migration step in deployment pipeline</li>
+        <li>Set up environment variable management for production</li>
+      </ul>
+    </div>
+    <div class="task">
+      <div class="task-title">Task 7.3.3 — Backup &amp; recovery</div>
+      <ul class="mini-tasks">
+        <li>Set up automated daily PostgreSQL backups (pg_dump to cloud storage)</li>
+        <li>Set up Redis persistence (RDB snapshots)</li>
+        <li>Document disaster recovery procedure</li>
+        <li>Test: restore from backup to fresh server</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">7.4</span> Monitoring &amp; Security</div>
+    <div class="task">
+      <div class="task-title">Task 7.4.1 — Monitoring setup</div>
+      <ul class="mini-tasks">
+        <li>Install Uptime Kuma (self-hosted) or use Betterstack for uptime monitoring</li>
+        <li>Set up error tracking (Sentry free tier)</li>
+        <li>Create health check endpoint: /api/health (checks DB, Redis, OpenRouter connectivity)</li>
+        <li>Set up alerting: email/Slack notification on downtime or errors</li>
+        <li>Implement request logging (API calls, response times, error rates)</li>
+      </ul>
+    </div>
+    <div class="task">
+      <div class="task-title">Task 7.4.2 — Security hardening</div>
+      <ul class="mini-tasks">
+        <li>Implement rate limiting on API routes (express-rate-limit or similar)</li>
+        <li>Implement CORS configuration (restrict to your domain)</li>
+        <li>Sanitize all user inputs (prevent XSS, SQL injection — Prisma handles SQL, sanitize HTML)</li>
+        <li>Secure environment variables (never expose API keys to frontend)</li>
+        <li>Implement HTTPS-only (redirect HTTP → HTTPS)</li>
+        <li>Add security headers (Helmet middleware: CSP, HSTS, X-Frame-Options, etc.)</li>
+        <li>Review and restrict file upload types and sizes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PHASE 8 ==================== -->
+<section>
+  <h2><span class="num">PHASE 8</span>Launch &amp; Iterate</h2>
+  <p class="section-desc">Beta launch, Phase 2 features, premium integrations, and continuous improvement.</p>
+
+  <div class="phase-header">
+    <div class="phase-badge" style="background:var(--blue)">P8</div>
+    <div class="phase-info">
+      <h3>Launch &amp; Iterate</h3>
+      <p>Beta launch, Pain Signal Engine, Job Scraper, Premium API integrations, Email Sending</p>
+      <div class="timeline">Weeks 19+ · 5 Stages · 10 Tasks · Ongoing</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">8.1</span> Beta Launch</div>
+    <div class="task">
+      <div class="task-title">Task 8.1.1 — Soft launch</div>
+      <ul class="mini-tasks">
+        <li>Create landing page (product overview, pricing, sign-up CTA)</li>
+        <li>Invite 10-20 beta users (internal team, friends, friendly companies)</li>
+        <li>Set up feedback collection (in-app feedback widget or Google Form)</li>
+        <li>Monitor: error rates, credit consumption patterns, enrichment accuracy, user drop-off points</li>
+        <li>Fix critical bugs within 24 hours, prioritize UX improvements weekly</li>
+        <li>Run Upgrader agent on first batch of real usage data — first improvement proposals</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">8.2</span> Pain Signal Engine (Phase 2 Feature)</div>
+    <div class="task">
+      <div class="task-title">Task 8.2.1 — Website pain analysis MCP server</div>
+      <ul class="mini-tasks">
+        <li>Implement performance checks (headless browser timing, page weight, resource count)</li>
+        <li>Implement security checks (SSL grade, missing headers, mixed content)</li>
+        <li>Implement SEO checks (title, meta, sitemap, structured data)</li>
+        <li>Implement accessibility checks (alt text, ARIA, heading hierarchy)</li>
+        <li>Create MCP server (name: pain_analyzer), register in registry</li>
+        <li>Implement relevance_tags per issue (maps to product types)</li>
+        <li>Integrate into Product Fit Analyzer — pain signals feed into outreach angle generation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">8.3</span> Job Board Scraper</div>
+    <div class="task">
+      <div class="task-title">Task 8.3.1 — Careers page scraper</div>
+      <ul class="mini-tasks">
+        <li>Crawl /careers, /jobs, /openings for each company domain</li>
+        <li>Extract job titles and departments using medium AI model</li>
+        <li>Create MCP server (name: job_scraper)</li>
+        <li>Feed hiring signals into Company Intelligence agent</li>
+        <li>Later: add Indeed, Naukri.com, LinkedIn Jobs via DDG</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">8.4</span> Premium API Integrations (Revenue-Funded)</div>
+    <div class="task">
+      <div class="task-title">Task 8.4.1 — Paid search API</div>
+      <ul class="mini-tasks">
+        <li>Integrate Serper.dev or SerpAPI as alternative search backend</li>
+        <li>Route premium-tier users to paid API, free-tier stays on DDG</li>
+        <li>Update search abstraction layer to support multiple backends</li>
+      </ul>
+    </div>
+    <div class="task">
+      <div class="task-title">Task 8.4.2 — Premium email verification</div>
+      <ul class="mini-tasks">
+        <li>Integrate ZeroBounce API for premium-tier email verification</li>
+        <li>Route premium users to ZeroBounce, basic tier uses internal SMTP verification</li>
+        <li>Update confidence scoring for ZeroBounce-verified emails (higher confidence)</li>
+      </ul>
+    </div>
+    <div class="task">
+      <div class="task-title">Task 8.4.3 — LinkedIn data (Proxycurl)</div>
+      <ul class="mini-tasks">
+        <li>Integrate Proxycurl API for structured LinkedIn profile data</li>
+        <li>Premium tier only — enriches people data with full LinkedIn profile</li>
+        <li>Create new MCP server (name: linkedin_lookup)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-title"><span class="stage-num">8.5</span> Email Sending Integration (Future)</div>
+    <div class="task">
+      <div class="task-title">Task 8.5.1 — Outbound email capability</div>
+      <ul class="mini-tasks">
+        <li>Integrate email sending service (Amazon SES, Resend, or Postmark)</li>
+        <li>Use Product Fit Analyzer output to generate personalized email drafts</li>
+        <li>Implement email template system with variable injection</li>
+        <li>Implement send preview and approval flow</li>
+        <li>Future: domain warmup, inbox rotation, deliverability monitoring</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUMMARY ==================== -->
+<section>
+  <h2><span class="num">SUMMARY</span>Complete Task Counts</h2>
+
+  <table>
+    <tr><th>Phase</th><th>Name</th><th>Weeks</th><th>Stages</th><th>Tasks</th><th>Milestone</th></tr>
+    <tr><td style="color:var(--accent)"><strong>P1</strong></td><td>Foundation & Infrastructure</td><td>1-2</td><td>3</td><td>10</td><td>Project skeleton running</td></tr>
+    <tr><td style="color:var(--green)"><strong>P2</strong></td><td>MCP Tool Layer</td><td>3-4</td><td>5</td><td>12</td><td>All core tools working independently</td></tr>
+    <tr><td style="color:var(--accent2)"><strong>P3</strong></td><td>AI Agent Core</td><td>5-7</td><td>5</td><td>14</td><td>Backend enrichment working via API</td></tr>
+    <tr><td style="color:var(--accent3)"><strong>P4</strong></td><td>Frontend MVP</td><td>8-10</td><td>4</td><td>12</td><td><strong style="color:var(--green)">🎯 MVP — Demoable Product</strong></td></tr>
+    <tr><td style="color:var(--accent4)"><strong>P5</strong></td><td>Advanced Enrichment</td><td>11-13</td><td>4</td><td>8</td><td>Full enrichment suite live</td></tr>
+    <tr><td style="color:var(--orange)"><strong>P6</strong></td><td>Quality & Self-Improvement</td><td>14-15</td><td>3</td><td>7</td><td>System improves itself</td></tr>
+    <tr><td style="color:var(--red)"><strong>P7</strong></td><td>Production Ready</td><td>16-18</td><td>4</td><td>12</td><td><strong style="color:var(--green)">🚀 Production Launch</strong></td></tr>
+    <tr><td style="color:var(--blue)"><strong>P8</strong></td><td>Launch & Iterate</td><td>19+</td><td>5</td><td>10</td><td>Beta users, premium features, growth</td></tr>
+    <tr style="background:var(--surface)"><td colspan="3"><strong>TOTALS</strong></td><td><strong>33</strong></td><td><strong>85</strong></td><td><strong>~300+ mini-tasks</strong></td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Critical Path:</strong> The fastest path to a demoable product is P1 → P2 → P3 → P4 (10 weeks). Everything after P4 adds value but the MVP stands on its own. If your boss needs something to show investors, target the end of Phase 4.
+  </div>
+
+  <div class="highlight green">
+    <strong>Cost to reach MVP:</strong> ~$30-75 infrastructure (VPS + domain) + ~$10-50 OpenRouter credits for testing = <strong>under $125 total</strong>. No external API subscriptions needed until Phase 8.
+  </div>
+</section>
+
+<!-- Footer -->
+<section style="text-align:center; padding:60px 0; border:none;">
+  <p style="color:var(--text-dim); font-size:14px;">Flash Enrichment — Development Roadmap v1.0</p>
+  <p style="color:var(--text-dim); font-size:12px; margin-top:8px;">Companion to Architecture Document v1.0 · April 2026</p>
+</section>
+
+</div>
+</body>
+</html>

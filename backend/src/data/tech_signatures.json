@@ -1,0 +1,691 @@
+[
+  {
+    "tech_name": "HubSpot",
+    "category": "CRM",
+    "signatures": [
+      {"type": "script", "pattern": "js.hs-scripts.com", "confidence": 95},
+      {"type": "script", "pattern": "js.hs-analytics.net", "confidence": 95},
+      {"type": "script", "pattern": "js.hsforms.net", "confidence": 90},
+      {"type": "script", "pattern": "js.hsadspixel.net", "confidence": 90},
+      {"type": "cookie", "pattern": "__hs", "confidence": 80},
+      {"type": "cookie", "pattern": "hubspotutk", "confidence": 90},
+      {"type": "html", "pattern": "hbspt.forms.create", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Salesforce",
+    "category": "CRM",
+    "signatures": [
+      {"type": "script", "pattern": "pi.pardot.com", "confidence": 95},
+      {"type": "script", "pattern": "sfdcstatic.com", "confidence": 90},
+      {"type": "script", "pattern": "force.com", "confidence": 70},
+      {"type": "html", "pattern": "piaid", "confidence": 75}
+    ]
+  },
+  {
+    "tech_name": "Pipedrive",
+    "category": "CRM",
+    "signatures": [
+      {"type": "script", "pattern": "lt-px.pipedrive.com", "confidence": 95},
+      {"type": "script", "pattern": "leadbooster-chat.pipedrive.com", "confidence": 95},
+      {"type": "html", "pattern": "pipedrive.com", "confidence": 65}
+    ]
+  },
+  {
+    "tech_name": "Zoho CRM",
+    "category": "CRM",
+    "signatures": [
+      {"type": "script", "pattern": "crm.zoho.com", "confidence": 95},
+      {"type": "script", "pattern": "zohopublic.com", "confidence": 90},
+      {"type": "script", "pattern": "salesiq.zohopublic.com", "confidence": 95}
+    ]
+  },
+  {
+    "tech_name": "Freshsales",
+    "category": "CRM",
+    "signatures": [
+      {"type": "script", "pattern": "freshsales.io", "confidence": 95},
+      {"type": "script", "pattern": "fwcrm-tracker", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Monday",
+    "category": "CRM",
+    "signatures": [
+      {"type": "script", "pattern": "cdn.monday.com", "confidence": 95},
+      {"type": "html", "pattern": "monday.com/embed", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Close",
+    "category": "CRM",
+    "signatures": [
+      {"type": "script", "pattern": "close.com/api/embed", "confidence": 90},
+      {"type": "html", "pattern": "close.com/forms", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Copper",
+    "category": "CRM",
+    "signatures": [
+      {"type": "script", "pattern": "copper.com/embed", "confidence": 90},
+      {"type": "script", "pattern": "prosperworks.com", "confidence": 85}
+    ]
+  },
+
+  {
+    "tech_name": "Mailchimp",
+    "category": "Email & Marketing",
+    "signatures": [
+      {"type": "script", "pattern": "chimpstatic.com", "confidence": 95},
+      {"type": "script", "pattern": "list-manage.com", "confidence": 90},
+      {"type": "html", "pattern": "mc-embedded-subscribe-form", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Klaviyo",
+    "category": "Email & Marketing",
+    "signatures": [
+      {"type": "script", "pattern": "static.klaviyo.com", "confidence": 95},
+      {"type": "script", "pattern": "klaviyo.js", "confidence": 90},
+      {"type": "cookie", "pattern": "__kla_id", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "ActiveCampaign",
+    "category": "Email & Marketing",
+    "signatures": [
+      {"type": "script", "pattern": "activehosted.com", "confidence": 95},
+      {"type": "script", "pattern": "trackcmp.net", "confidence": 95}
+    ]
+  },
+  {
+    "tech_name": "SendGrid",
+    "category": "Email & Marketing",
+    "signatures": [
+      {"type": "script", "pattern": "sendgrid.net", "confidence": 90},
+      {"type": "header", "pattern": "x-sg-eid", "confidence": 95}
+    ]
+  },
+  {
+    "tech_name": "Brevo",
+    "category": "Email & Marketing",
+    "signatures": [
+      {"type": "script", "pattern": "sibautomation.com", "confidence": 95},
+      {"type": "script", "pattern": "sibforms.com", "confidence": 95},
+      {"type": "html", "pattern": "sib-form", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "ConvertKit",
+    "category": "Email & Marketing",
+    "signatures": [
+      {"type": "script", "pattern": "f.convertkit.com", "confidence": 95},
+      {"type": "html", "pattern": "ck-form", "confidence": 80},
+      {"type": "html", "pattern": "convertkit.com/forms", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Constant Contact",
+    "category": "Email & Marketing",
+    "signatures": [
+      {"type": "script", "pattern": "ctctcdn.com", "confidence": 95},
+      {"type": "script", "pattern": "constantcontact.com", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Drip",
+    "category": "Email & Marketing",
+    "signatures": [
+      {"type": "script", "pattern": "getdrip.com", "confidence": 95},
+      {"type": "html", "pattern": "_dcq.push", "confidence": 90}
+    ]
+  },
+
+  {
+    "tech_name": "Google Analytics 4",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "googletagmanager.com/gtag/js", "confidence": 95},
+      {"type": "html", "pattern": "gtag(", "confidence": 85},
+      {"type": "html", "pattern": "g-", "confidence": 60},
+      {"type": "cookie", "pattern": "_ga", "confidence": 70}
+    ]
+  },
+  {
+    "tech_name": "Mixpanel",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "cdn.mxpnl.com", "confidence": 95},
+      {"type": "script", "pattern": "mixpanel.com", "confidence": 85},
+      {"type": "html", "pattern": "mixpanel.init", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Amplitude",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "cdn.amplitude.com", "confidence": 95},
+      {"type": "script", "pattern": "amplitude.js", "confidence": 90},
+      {"type": "html", "pattern": "amplitude.getinstance", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Hotjar",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "static.hotjar.com", "confidence": 95},
+      {"type": "html", "pattern": "hjbootstrap", "confidence": 90},
+      {"type": "cookie", "pattern": "_hjid", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Heap",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "cdn.heapanalytics.com", "confidence": 95},
+      {"type": "html", "pattern": "heap.appid", "confidence": 85},
+      {"type": "html", "pattern": "heap.load", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "PostHog",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "app.posthog.com", "confidence": 95},
+      {"type": "script", "pattern": "us.i.posthog.com", "confidence": 95},
+      {"type": "html", "pattern": "posthog.init", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Segment",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "cdn.segment.com/analytics.js", "confidence": 95},
+      {"type": "html", "pattern": "analytics.load", "confidence": 75}
+    ]
+  },
+  {
+    "tech_name": "Plausible",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "plausible.io/js/plausible.js", "confidence": 95},
+      {"type": "script", "pattern": "plausible.io/js/script.js", "confidence": 95}
+    ]
+  },
+  {
+    "tech_name": "Pendo",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "cdn.pendo.io", "confidence": 95},
+      {"type": "html", "pattern": "pendo.initialize", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "FullStory",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "fullstory.com/s/fs.js", "confidence": 95},
+      {"type": "html", "pattern": "fs.identify", "confidence": 80}
+    ]
+  },
+  {
+    "tech_name": "LogRocket",
+    "category": "Analytics",
+    "signatures": [
+      {"type": "script", "pattern": "cdn.lr-ingest.io", "confidence": 95},
+      {"type": "script", "pattern": "cdn.logrocket.io", "confidence": 95},
+      {"type": "html", "pattern": "logrocket.init", "confidence": 90}
+    ]
+  },
+
+  {
+    "tech_name": "Intercom",
+    "category": "Support",
+    "signatures": [
+      {"type": "script", "pattern": "widget.intercom.io", "confidence": 95},
+      {"type": "html", "pattern": "intercomsettings", "confidence": 90},
+      {"type": "cookie", "pattern": "intercom-id", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Zendesk",
+    "category": "Support",
+    "signatures": [
+      {"type": "script", "pattern": "static.zdassets.com", "confidence": 95},
+      {"type": "html", "pattern": "ze-snippet", "confidence": 90},
+      {"type": "cookie", "pattern": "__zlcmid", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Freshdesk",
+    "category": "Support",
+    "signatures": [
+      {"type": "script", "pattern": "wdgt.freshworks.com", "confidence": 95},
+      {"type": "script", "pattern": "freshchat.com", "confidence": 90},
+      {"type": "html", "pattern": "fcwidget.init", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Drift",
+    "category": "Support",
+    "signatures": [
+      {"type": "script", "pattern": "js.driftt.com", "confidence": 95},
+      {"type": "html", "pattern": "drift.load", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Crisp",
+    "category": "Support",
+    "signatures": [
+      {"type": "script", "pattern": "client.crisp.chat", "confidence": 95},
+      {"type": "html", "pattern": "$crisp", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Tidio",
+    "category": "Support",
+    "signatures": [
+      {"type": "script", "pattern": "code.tidio.co", "confidence": 95},
+      {"type": "html", "pattern": "tidiochatapi", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Help Scout",
+    "category": "Support",
+    "signatures": [
+      {"type": "script", "pattern": "beacon-v2.helpscout.net", "confidence": 95},
+      {"type": "html", "pattern": "beacon('init'", "confidence": 90}
+    ]
+  },
+
+  {
+    "tech_name": "Cloudflare",
+    "category": "CDN & Performance",
+    "signatures": [
+      {"type": "header", "pattern": "cf-ray", "confidence": 95},
+      {"type": "header", "pattern": "cf-cache-status", "confidence": 85},
+      {"type": "cookie", "pattern": "__cf_bm", "confidence": 90},
+      {"type": "script", "pattern": "cdnjs.cloudflare.com", "confidence": 75}
+    ]
+  },
+  {
+    "tech_name": "Akamai",
+    "category": "CDN & Performance",
+    "signatures": [
+      {"type": "header", "pattern": "x-akamai-transformed", "confidence": 95},
+      {"type": "script", "pattern": "akamaihd.net", "confidence": 85},
+      {"type": "header", "pattern": "akamai", "confidence": 80}
+    ]
+  },
+  {
+    "tech_name": "Fastly",
+    "category": "CDN & Performance",
+    "signatures": [
+      {"type": "header", "pattern": "x-served-by", "confidence": 75},
+      {"type": "header", "pattern": "fastly", "confidence": 85},
+      {"type": "script", "pattern": "fastly.net", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "AWS CloudFront",
+    "category": "CDN & Performance",
+    "signatures": [
+      {"type": "header", "pattern": "x-amz-cf-id", "confidence": 95},
+      {"type": "header", "pattern": "x-amz-cf-pop", "confidence": 95},
+      {"type": "script", "pattern": "cloudfront.net", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "BunnyCDN",
+    "category": "CDN & Performance",
+    "signatures": [
+      {"type": "script", "pattern": "b-cdn.net", "confidence": 90},
+      {"type": "header", "pattern": "cdn-pullzone", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "KeyCDN",
+    "category": "CDN & Performance",
+    "signatures": [
+      {"type": "script", "pattern": "kxcdn.com", "confidence": 90},
+      {"type": "header", "pattern": "x-edge-location", "confidence": 80}
+    ]
+  },
+
+  {
+    "tech_name": "AWS",
+    "category": "Hosting & Cloud",
+    "signatures": [
+      {"type": "header", "pattern": "x-amz-request-id", "confidence": 90},
+      {"type": "script", "pattern": "amazonaws.com", "confidence": 75},
+      {"type": "script", "pattern": "s3.amazonaws.com", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Google Cloud",
+    "category": "Hosting & Cloud",
+    "signatures": [
+      {"type": "header", "pattern": "x-goog-generation", "confidence": 90},
+      {"type": "script", "pattern": "googleusercontent.com", "confidence": 75},
+      {"type": "script", "pattern": "appspot.com", "confidence": 80}
+    ]
+  },
+  {
+    "tech_name": "Azure",
+    "category": "Hosting & Cloud",
+    "signatures": [
+      {"type": "header", "pattern": "x-ms-request-id", "confidence": 85},
+      {"type": "script", "pattern": "azurewebsites.net", "confidence": 90},
+      {"type": "script", "pattern": "azureedge.net", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Vercel",
+    "category": "Hosting & Cloud",
+    "signatures": [
+      {"type": "header", "pattern": "x-vercel-id", "confidence": 95},
+      {"type": "header", "pattern": "x-vercel-cache", "confidence": 95},
+      {"type": "script", "pattern": "vercel.app", "confidence": 80}
+    ]
+  },
+  {
+    "tech_name": "Netlify",
+    "category": "Hosting & Cloud",
+    "signatures": [
+      {"type": "header", "pattern": "x-nf-request-id", "confidence": 95},
+      {"type": "script", "pattern": "netlify.app", "confidence": 80},
+      {"type": "header", "pattern": "server: netlify", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Heroku",
+    "category": "Hosting & Cloud",
+    "signatures": [
+      {"type": "script", "pattern": "herokuapp.com", "confidence": 90},
+      {"type": "header", "pattern": "via: 1.1 vegur", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "DigitalOcean",
+    "category": "Hosting & Cloud",
+    "signatures": [
+      {"type": "script", "pattern": "ondigitalocean.app", "confidence": 90},
+      {"type": "header", "pattern": "do-app-origin", "confidence": 85}
+    ]
+  },
+
+  {
+    "tech_name": "WordPress",
+    "category": "CMS",
+    "signatures": [
+      {"type": "html", "pattern": "/wp-content/", "confidence": 95},
+      {"type": "html", "pattern": "/wp-includes/", "confidence": 95},
+      {"type": "html", "pattern": "wp-json", "confidence": 85},
+      {"type": "meta", "pattern": "wordpress", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Shopify",
+    "category": "CMS",
+    "signatures": [
+      {"type": "script", "pattern": "cdn.shopify.com", "confidence": 95},
+      {"type": "header", "pattern": "x-shopify-stage", "confidence": 95},
+      {"type": "cookie", "pattern": "_shopify", "confidence": 90},
+      {"type": "html", "pattern": "shopify.shop", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Webflow",
+    "category": "CMS",
+    "signatures": [
+      {"type": "script", "pattern": "webflow.js", "confidence": 95},
+      {"type": "html", "pattern": "data-wf-page", "confidence": 95},
+      {"type": "html", "pattern": ".webflow.io", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Wix",
+    "category": "CMS",
+    "signatures": [
+      {"type": "script", "pattern": "static.parastorage.com", "confidence": 95},
+      {"type": "html", "pattern": "wix-warmup-data", "confidence": 95},
+      {"type": "html", "pattern": "wixsite.com", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Squarespace",
+    "category": "CMS",
+    "signatures": [
+      {"type": "script", "pattern": "static1.squarespace.com", "confidence": 95},
+      {"type": "html", "pattern": "static.squarespace_context", "confidence": 90},
+      {"type": "html", "pattern": "sqsp.net", "confidence": 80}
+    ]
+  },
+  {
+    "tech_name": "Ghost",
+    "category": "CMS",
+    "signatures": [
+      {"type": "meta", "pattern": "ghost", "confidence": 90},
+      {"type": "html", "pattern": "ghost.io", "confidence": 80},
+      {"type": "html", "pattern": "/ghost/api/", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Drupal",
+    "category": "CMS",
+    "signatures": [
+      {"type": "meta", "pattern": "drupal", "confidence": 95},
+      {"type": "html", "pattern": "/sites/default/files/", "confidence": 90},
+      {"type": "html", "pattern": "drupal.settings", "confidence": 90},
+      {"type": "header", "pattern": "x-generator: drupal", "confidence": 95}
+    ]
+  },
+
+  {
+    "tech_name": "Stripe",
+    "category": "Payment",
+    "signatures": [
+      {"type": "script", "pattern": "js.stripe.com", "confidence": 95},
+      {"type": "script", "pattern": "m.stripe.com", "confidence": 90},
+      {"type": "cookie", "pattern": "__stripe_mid", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "PayPal",
+    "category": "Payment",
+    "signatures": [
+      {"type": "script", "pattern": "paypal.com/sdk/js", "confidence": 95},
+      {"type": "script", "pattern": "paypalobjects.com", "confidence": 90},
+      {"type": "html", "pattern": "paypal.buttons", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Razorpay",
+    "category": "Payment",
+    "signatures": [
+      {"type": "script", "pattern": "checkout.razorpay.com", "confidence": 95},
+      {"type": "html", "pattern": "razorpay(", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Braintree",
+    "category": "Payment",
+    "signatures": [
+      {"type": "script", "pattern": "js.braintreegateway.com", "confidence": 95},
+      {"type": "html", "pattern": "braintree.client", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Square",
+    "category": "Payment",
+    "signatures": [
+      {"type": "script", "pattern": "js.squareup.com", "confidence": 95},
+      {"type": "script", "pattern": "web.squarecdn.com", "confidence": 95}
+    ]
+  },
+
+  {
+    "tech_name": "Meta Pixel",
+    "category": "Advertising",
+    "signatures": [
+      {"type": "script", "pattern": "connect.facebook.net/en_us/fbevents.js", "confidence": 95},
+      {"type": "html", "pattern": "fbq(", "confidence": 90},
+      {"type": "cookie", "pattern": "_fbp", "confidence": 80}
+    ]
+  },
+  {
+    "tech_name": "Google Ads",
+    "category": "Advertising",
+    "signatures": [
+      {"type": "script", "pattern": "googleadservices.com", "confidence": 95},
+      {"type": "script", "pattern": "googletagservices.com", "confidence": 90},
+      {"type": "html", "pattern": "aw-", "confidence": 70}
+    ]
+  },
+  {
+    "tech_name": "LinkedIn Insight",
+    "category": "Advertising",
+    "signatures": [
+      {"type": "script", "pattern": "snap.licdn.com", "confidence": 95},
+      {"type": "html", "pattern": "lintrk(", "confidence": 90},
+      {"type": "cookie", "pattern": "_lipt", "confidence": 80}
+    ]
+  },
+  {
+    "tech_name": "Twitter Pixel",
+    "category": "Advertising",
+    "signatures": [
+      {"type": "script", "pattern": "static.ads-twitter.com", "confidence": 95},
+      {"type": "html", "pattern": "twq(", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "TikTok Pixel",
+    "category": "Advertising",
+    "signatures": [
+      {"type": "script", "pattern": "analytics.tiktok.com", "confidence": 95},
+      {"type": "html", "pattern": "ttq.load", "confidence": 90},
+      {"type": "cookie", "pattern": "_ttp", "confidence": 80}
+    ]
+  },
+
+  {
+    "tech_name": "Cloudflare WAF",
+    "category": "Security",
+    "signatures": [
+      {"type": "header", "pattern": "cf-mitigated", "confidence": 95},
+      {"type": "header", "pattern": "cf-chl-bypass", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Sucuri",
+    "category": "Security",
+    "signatures": [
+      {"type": "header", "pattern": "x-sucuri-id", "confidence": 95},
+      {"type": "header", "pattern": "x-sucuri-cache", "confidence": 95},
+      {"type": "script", "pattern": "sucuri.net", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "reCAPTCHA",
+    "category": "Security",
+    "signatures": [
+      {"type": "script", "pattern": "google.com/recaptcha", "confidence": 95},
+      {"type": "script", "pattern": "gstatic.com/recaptcha", "confidence": 95},
+      {"type": "html", "pattern": "g-recaptcha", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "hCaptcha",
+    "category": "Security",
+    "signatures": [
+      {"type": "script", "pattern": "hcaptcha.com/1/api.js", "confidence": 95},
+      {"type": "html", "pattern": "h-captcha", "confidence": 90}
+    ]
+  },
+
+  {
+    "tech_name": "Slack",
+    "category": "Communication",
+    "signatures": [
+      {"type": "script", "pattern": "platform.slack-edge.com", "confidence": 95},
+      {"type": "html", "pattern": "slack.com/openid", "confidence": 80}
+    ]
+  },
+  {
+    "tech_name": "Microsoft Teams",
+    "category": "Communication",
+    "signatures": [
+      {"type": "script", "pattern": "statics.teams.cdn.office.net", "confidence": 95},
+      {"type": "html", "pattern": "teams.microsoft.com", "confidence": 80}
+    ]
+  },
+  {
+    "tech_name": "Zoom",
+    "category": "Communication",
+    "signatures": [
+      {"type": "script", "pattern": "source.zoom.us", "confidence": 95},
+      {"type": "html", "pattern": "zoom.us/wc", "confidence": 85}
+    ]
+  },
+  {
+    "tech_name": "Calendly",
+    "category": "Communication",
+    "signatures": [
+      {"type": "script", "pattern": "assets.calendly.com", "confidence": 95},
+      {"type": "html", "pattern": "calendly.initpopupwidget", "confidence": 90}
+    ]
+  },
+
+  {
+    "tech_name": "Jira",
+    "category": "Project Management",
+    "signatures": [
+      {"type": "script", "pattern": "widget.atlassian.com", "confidence": 95},
+      {"type": "script", "pattern": "pkg.atl-paas.net", "confidence": 90},
+      {"type": "html", "pattern": "jira-issue-collector", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Asana",
+    "category": "Project Management",
+    "signatures": [
+      {"type": "script", "pattern": "app.asana.com", "confidence": 90},
+      {"type": "html", "pattern": "asana.com/api/embed", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Linear",
+    "category": "Project Management",
+    "signatures": [
+      {"type": "script", "pattern": "linear.app", "confidence": 85},
+      {"type": "html", "pattern": "linear.app/embed", "confidence": 90}
+    ]
+  },
+  {
+    "tech_name": "Trello",
+    "category": "Project Management",
+    "signatures": [
+      {"type": "script", "pattern": "p.trellocdn.com", "confidence": 95},
+      {"type": "html", "pattern": "trello.com/embed", "confidence": 90}
+    ]
+  },
+
+  {
+    "tech_name": "Google Workspace",
+    "category": "Email Provider",
+    "signatures": [
+      {"type": "dns_mx", "pattern": "google.com", "confidence": 95},
+      {"type": "dns_mx", "pattern": "googlemail.com", "confidence": 95}
+    ]
+  },
+  {
+    "tech_name": "Microsoft 365",
+    "category": "Email Provider",
+    "signatures": [
+      {"type": "dns_mx", "pattern": "outlook.com", "confidence": 90},
+      {"type": "dns_mx", "pattern": "protection.outlook.com", "confidence": 95}
+    ]
+  }
+]
